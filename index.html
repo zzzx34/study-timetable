@@ -8,10 +8,11 @@
   <!-- iOS 홈 화면 웹앱(PWA) 메타 태그 -->
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="기말플래너">
+  <meta name="apple-mobile-web-app-title" content="플래너">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="apple-touch-icon.png">
   <meta id="metaThemeColor" name="theme-color" content="#f2f2f7">
-  <title>기말 학습 플래너</title>
+  <title>학습 플래너</title>
 
   <!-- Pretendard 웹폰트 CDN -->
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -597,7 +598,7 @@
         🔒
       </div>
       <div class="space-y-1">
-        <h1 class="text-xl font-extrabold ap-text">기말 학습 플래너</h1>
+        <h1 class="text-xl font-extrabold ap-text">학습 플래너</h1>
         <p class="text-xs ap-sub">개인 학습 시간표 보호를 위해 비밀번호를 입력해 주세요.</p>
       </div>
 
@@ -668,9 +669,9 @@
     <header id="appHeader" class="sticky top-0 z-30 w-full">
       <div class="max-w-3xl mx-auto h-full px-4 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0">
-          <h1 class="text-[15px] sm:text-base font-extrabold ap-text truncate">기말 학습 플래너</h1>
+          <h1 class="text-[15px] sm:text-base font-extrabold ap-text truncate">학습 플래너</h1>
           <span id="headerDDayBadge" class="mono-invert shrink-0 px-2 py-0.5 rounded-full bg-rose-600 text-white text-[11px] font-extrabold tabular-nums">
-            D-19
+            D-41
           </span>
         </div>
 
@@ -701,7 +702,7 @@
         <div class="ap-card p-4 sm:p-5">
           <div class="flex items-start justify-between gap-2 mb-3">
             <div class="min-w-0">
-              <p id="homeDateSub" class="text-xs font-bold ap-muted tabular-nums">11월 20일 (금) · 기말고사 대비</p>
+              <p id="homeDateSub" class="text-xs font-bold ap-muted tabular-nums">12월 21일 (월) · 1월 말 목표</p>
               <h2 class="text-lg sm:text-xl font-black ap-text tracking-tight mt-0.5">오늘의 학습 현황</h2>
             </div>
             <button type="button" onclick="switchTab('timetable')"
@@ -715,7 +716,7 @@
           </div>
         </div>
 
-        <!-- 🔗 4과목 시각 학습 허브 (기말 대비 학습 웹앱) -->
+        <!-- 🔗 시각 학습 허브 (학습 웹앱) -->
         <a href="https://zzzx34.github.io/final-study-hub/" class="ap-card p-3.5 sm:p-4 flex items-center gap-3 tap-btn" style="text-decoration:none">
           <span class="shrink-0 w-9 h-9 rounded-xl flex items-center justify-center text-base" style="background-color: var(--accent-soft); color: var(--accent-text);">📚</span>
           <span class="min-w-0 flex-1">
@@ -811,12 +812,39 @@
         <!-- 오늘 전체 일정 퀵 체크리스트 -->
         <div class="ap-card p-4 sm:p-5 space-y-3">
           <div class="flex items-center justify-between gap-2">
-            <h3 class="text-sm font-extrabold ap-text">📋 오늘 전체 일정</h3>
+            <h3 class="text-sm font-extrabold ap-text">📋 오늘 학습 일정</h3>
             <span id="todayCheckSummary" class="text-xs font-extrabold tabular-nums" style="color: var(--accent-text);">0 / 0 완료</span>
           </div>
           <div id="homeTodayList" class="space-y-2">
             <!-- JS renderHomeTodayList() 렌더링 -->
           </div>
+        </div>
+
+        <!-- 📝 오늘의 학원 숙제 (수학·영어·국어 · Supabase 동기화) -->
+        <div class="ap-card p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <h3 class="text-sm font-extrabold ap-text">📝 오늘의 학원 숙제</h3>
+              <p id="homeworkDateSub" class="text-[11px] ap-muted mt-0.5">오늘 숙제를 적어 두고 바로 체크해요</p>
+            </div>
+            <span id="homeworkSummary" class="text-xs font-extrabold tabular-nums shrink-0" style="color: var(--accent-text);">0 / 0 완료</span>
+          </div>
+          <div class="ap-seg grid-cols-3" id="hwSubjectBar">
+            <button type="button" id="hwSubjBtn-수학" onclick="setHwSubject('수학')" class="on">수학</button>
+            <button type="button" id="hwSubjBtn-영어" onclick="setHwSubject('영어')">영어</button>
+            <button type="button" id="hwSubjBtn-국어" onclick="setHwSubject('국어')">국어</button>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <input type="text" id="hwInput" maxlength="80" placeholder="예: 수학 워크북 p.24~28"
+              onkeydown="if(event.key==='Enter'){event.preventDefault();addHomework();}"
+              class="flex-1 min-w-0 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold">
+            <button type="button" onclick="addHomework()"
+              class="tap-btn mono-invert shrink-0 px-3.5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold">＋ 추가</button>
+          </div>
+          <div id="homeworkList" class="space-y-2">
+            <!-- JS renderHomeworkCard() 렌더링 -->
+          </div>
+          <p class="text-[10px] ap-muted leading-relaxed">학원 숙제는 폰·PC가 같은 ☁️ 클라우드에 날짜별로 저장돼요. 날짜가 바뀌면 그날 숙제 칸이 새로 시작돼요.</p>
         </div>
       </section>
 
@@ -958,22 +986,22 @@
       </section>
 
       <!-- =================================================================
-           TAB 4: 📚 교재 6권 진도 & 🎯 시험 기간 전략 (12/9~16)
+           TAB 4: 📚 교재별 진도 & 🎯 1월 말 목표 로드맵
       ================================================================= -->
       <section id="view-books" class="hidden space-y-3.5">
         <!-- 상단 세그먼트 전환 -->
         <div class="ap-seg grid-cols-2">
           <button type="button" id="booksSubBtn-books" onclick="setBooksSubTab('books')" class="on">📚 교재별 진도</button>
-          <button type="button" id="booksSubBtn-exam" onclick="setBooksSubTab('exam')">🎯 시험 기간 전략(12/9~16)</button>
+          <button type="button" id="booksSubBtn-exam" onclick="setBooksSubTab('exam')">🎯 1월 말 목표 로드맵</button>
         </div>
 
-        <!-- 서브뷰 A: 교재 6권 진도 트래커 -->
+        <!-- 서브뷰 A: 교재별 진도 트래커 -->
         <div id="booksSubView-books" class="space-y-3">
           <div class="ap-card p-4 space-y-3">
             <div class="flex items-center justify-between gap-2">
               <div class="min-w-0">
                 <h2 class="text-base font-extrabold ap-text">교재별 진도 트래커</h2>
-                <p class="text-xs ap-muted mt-0.5">책 몇 쪽까지 풀었는지 넣으면 시험범위 진도율이 자동으로 계산돼요.</p>
+                <p class="text-xs ap-muted mt-0.5">책 몇 쪽까지 풀었는지 넣으면 목표 범위 진도율이 자동으로 계산돼요.</p>
               </div>
               <button type="button" onclick="openBookModal(null)"
                 class="tap-btn mono-invert shrink-0 px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold">
@@ -988,25 +1016,26 @@
               <div class="w-full h-2.5 rounded-full overflow-hidden" style="background-color: var(--seg-bg);">
                 <div id="booksAvgBar" class="h-full bg-emerald-500 mono-invert rounded-full transition-all duration-300" style="width: 0%;"></div>
               </div>
-              <p class="text-[10px] font-bold ap-muted leading-snug pt-0.5">📖 책 p. 입력 → 시험범위만 골라 계산 · 시험범위 사이 안 푸는 페이지는 진도에서 빠져요</p>
+              <p class="text-[10px] font-bold ap-muted leading-snug pt-0.5">📖 책 p. 입력 → 목표 범위만 골라 계산 · 목표 범위 사이 안 푸는 페이지는 진도에서 빠져요</p>
             </div>
           </div>
 
           <div id="booksCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
         </div>
 
-        <!-- 서브뷰 B: 2026 2학기 2차 정기시험 시간표 & 오후 전략 -->
+        <!-- 서브뷰 B: 🎯 1월 말 목표 로드맵 (2027 study plan) -->
         <div id="booksSubView-exam" class="hidden space-y-3">
-          <div class="ap-card p-4 space-y-1.5">
-            <div class="flex items-center justify-between gap-2">
-              <h2 class="text-base font-extrabold ap-text">2026 2학기 2차 정기시험 전략</h2>
-              <span class="mono-invert px-2.5 py-1 rounded-full bg-rose-600 text-white text-[11px] font-extrabold tabular-nums">12/9 ~ 12/16</span>
+          <div class="ap-card p-4 space-y-2.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <h2 class="text-base font-extrabold ap-text">🎯 1월 말 목표 로드맵</h2>
+              <span id="goalDdayBadge" class="mono-invert px-2.5 py-1 rounded-full bg-rose-600 text-white text-[11px] font-extrabold tabular-nums">D-41 · 2027.01.31</span>
             </div>
             <p class="text-xs ap-sub leading-relaxed">
-              시험 기간에는 매일 <strong>12:30(12/16은 11:20)</strong>에 하교합니다. 시험 종료 직후 오후~밤 시간을 다음 날 시험 과목 최종 점검에 집중 배분하세요.
+              2027년 1월 31일까지 <strong>완자 지구과학 완북</strong>을 주력으로, <strong>완자 물리학 1단원 완주</strong>를 병행하고 <strong>마더텅 고2 영어 모의고사 12회</strong>를 마쳐요. 금요일 20시 이후와 일요일 16시 이후는 완전 휴식!
             </p>
+            <div id="goalRoadmapSummary" class="ap-tile p-3 text-[11px] font-bold ap-sub leading-relaxed space-y-1"></div>
           </div>
-          <div id="examStrategyList" class="space-y-2.5"></div>
+          <div id="goalRoadmapList" class="space-y-2.5"></div>
         </div>
       </section>
 
@@ -1084,7 +1113,7 @@
           <div>
             <h2 class="text-base font-extrabold ap-text">🔔 아이폰 네이티브 알림 (.ics 캘린더)</h2>
             <p class="text-xs ap-sub mt-1 leading-relaxed">
-              웹앱을 꺼놔도 아이폰 잠금화면에 <strong>10분 전 푸시 알림</strong>이 정확히 울리도록, 현재 내 시간표(매주 반복) + 12월 시험일정 + 수행평가 마감일을 <strong>표준 캘린더 파일(.ics)</strong>로 만들어 드립니다.
+              웹앱을 꺼놔도 아이폰 잠금화면에 <strong>10분 전 푸시 알림</strong>이 정확히 울리도록, 현재 내 시간표(매주 반복) + 1월 말 목표일 + 미완료 투두 마감일을 <strong>표준 캘린더 파일(.ics)</strong>로 만들어 드립니다.
             </p>
           </div>
 
@@ -1106,7 +1135,7 @@
 
           <div class="ap-tile p-3 text-[11px] ap-sub leading-relaxed space-y-1">
             <p class="font-extrabold ap-text">📌 아이폰 캘린더 적용 3단계</p>
-            <p>1. 위 다운로드 버튼을 눌러 <code>final_schedule.ics</code> 저장</p>
+            <p>1. 위 다운로드 버튼을 눌러 <code>study_planner.ics</code> 저장</p>
             <p>2. Safari 다운로드 목록 또는 <strong>「파일」</strong> 앱에서 해당 파일을 터치</p>
             <p>3. 우측 상단 <strong>「모두 추가」</strong>를 누르면 10분 전 잠금화면 알림 자동 등록 끝!</p>
           </div>
@@ -1138,7 +1167,7 @@
           <div class="ap-tile p-3 text-[11px] ap-sub leading-relaxed space-y-1">
             <p class="font-extrabold ap-text">📌 잠금화면 위젯 설치법 (무료 앱 Scriptable)</p>
             <p>1. App Store에서 무료 앱 <strong>「Scriptable」</strong> 설치 후 우측 상단 <strong>+</strong> 버튼 터치</p>
-            <p>2. 복사한 코드를 그대로 붙여넣고 이름을 <strong>기말플래너</strong>로 저장</p>
+            <p>2. 복사한 코드를 그대로 붙여넣고 이름을 <strong>플래너</strong>로 저장</p>
             <p>3. 아이폰 <strong>잠금화면 길게 누르기 → 사용자화 → 위젯 추가 → Scriptable</strong> 선택 후 방금 만든 스크립트 지정!</p>
           </div>
         </div>
@@ -1190,12 +1219,12 @@
               <div class="grid grid-cols-2 gap-2">
                 <div>
                   <label class="block text-[10px] font-bold ap-muted mb-1">큰 글자 / 이모지</label>
-                  <input type="text" id="icMainText" value="기말" maxlength="6" oninput="renderIconMaker()"
+                  <input type="text" id="icMainText" value="공부" maxlength="6" oninput="renderIconMaker()"
                     class="w-full px-2.5 py-2 rounded-xl text-xs font-extrabold">
                 </div>
                 <div>
                   <label class="block text-[10px] font-bold ap-muted mb-1">보조 글자</label>
-                  <input type="text" id="icSubText" value="기말 D-DAY" maxlength="10" oninput="renderIconMaker()"
+                  <input type="text" id="icSubText" value="학습 플래너" maxlength="10" oninput="renderIconMaker()"
                     class="w-full px-2.5 py-2 rounded-xl text-xs font-bold">
                 </div>
               </div>
@@ -1417,12 +1446,13 @@
           <div class="min-w-0">
             <label class="block text-[11px] font-bold ap-sub mb-1">과목 분류</label>
             <select id="evEditCat" class="w-full px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold">
-              <option value="society">통합사회2</option>
-              <option value="science">통합과학2</option>
-              <option value="history">한국사2</option>
+              <option value="earth">지구과학</option>
+              <option value="physics">물리학</option>
+              <option value="english">영어</option>
               <option value="academy">학원 수업</option>
               <option value="homework">학원 숙제·복습</option>
               <option value="school">학교</option>
+              <option value="rest">휴식</option>
               <option value="other">기타 일정</option>
             </select>
           </div>
@@ -1442,12 +1472,12 @@
 
         <div>
           <label class="block text-[11px] font-bold ap-sub mb-1">일정 제목</label>
-          <input type="text" id="evEditTitle" required placeholder="예: 통합과학2 기출픽 오답" class="w-full px-3 py-2.5 rounded-xl text-sm font-bold">
+          <input type="text" id="evEditTitle" required placeholder="예: 완자 지구과학 개념 정리" class="w-full px-3 py-2.5 rounded-xl text-sm font-bold">
         </div>
 
         <div>
           <label class="block text-[11px] font-bold ap-sub mb-1">교재 · 준비물 (선택)</label>
-          <input type="text" id="evEditBook" placeholder="예: 완자 기출픽 과학" class="w-full px-3 py-2.5 rounded-xl text-sm">
+          <input type="text" id="evEditBook" placeholder="예: 완자 고등 지구과학 (2022개정)" class="w-full px-3 py-2.5 rounded-xl text-sm">
         </div>
 
         <div>
@@ -1516,18 +1546,17 @@
           <div class="min-w-0">
             <label class="block text-[11px] font-bold ap-sub mb-1">과목</label>
             <select id="tdEditSubject" class="w-full px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold">
-              <option value="통합사회2">통합사회2</option>
-              <option value="통합과학2">통합과학2</option>
-              <option value="한국사2">한국사2</option>
-              <option value="공통수학2">공통수학2</option>
-              <option value="공통영어2">공통영어2</option>
-              <option value="공통국어2">공통국어2</option>
+              <option value="지구과학">지구과학</option>
+              <option value="물리학">물리학</option>
+              <option value="영어">영어</option>
+              <option value="수학">수학</option>
+              <option value="국어">국어</option>
               <option value="기타">기타</option>
             </select>
           </div>
           <div class="sm:col-span-2 min-w-0">
             <label class="block text-[11px] font-bold ap-sub mb-1">제목</label>
-            <input type="text" id="tdEditTitle" required placeholder="예: 통합과학 실험 보고서 제출" class="w-full px-3 py-2.5 rounded-xl text-sm font-bold">
+            <input type="text" id="tdEditTitle" required placeholder="예: 마더텅 1회 오답 정리" class="w-full px-3 py-2.5 rounded-xl text-sm font-bold">
           </div>
         </div>
 
@@ -1545,7 +1574,7 @@
 
         <div>
           <label class="block text-[11px] font-bold ap-sub mb-1">메모 · 제출 조건 (선택)</label>
-          <input type="text" id="tdEditMemo" placeholder="예: A4 2쪽, 리로스쿨 PDF 업로드" class="w-full px-3 py-2.5 rounded-xl text-xs sm:text-sm">
+          <input type="text" id="tdEditMemo" placeholder="예: 수학 워크북 p.20~24" class="w-full px-3 py-2.5 rounded-xl text-xs sm:text-sm">
         </div>
 
         <!-- 세부 단계 체크리스트 -->
@@ -1592,17 +1621,17 @@
           <div>
             <label class="block text-[11px] font-bold ap-sub mb-1">과목</label>
             <select id="bkEditSubject" class="w-full px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold">
-              <option value="통합사회2">통합사회2</option>
-              <option value="통합과학2">통합과학2</option>
-              <option value="한국사2">한국사2</option>
-              <option value="공통수학2">공통수학2</option>
-              <option value="공통영어2">공통영어2</option>
-              <option value="공통국어2">공통국어2</option>
+              <option value="지구과학">지구과학</option>
+              <option value="물리학">물리학</option>
+              <option value="영어">영어</option>
+              <option value="수학">수학</option>
+              <option value="국어">국어</option>
+              <option value="기타">기타</option>
             </select>
           </div>
           <div class="sm:col-span-2">
             <label class="block text-[11px] font-bold ap-sub mb-1">교재명</label>
-            <input type="text" id="bkEditTitle" required placeholder="예: 자이스토리 통합사회" class="w-full px-3 py-2.5 rounded-xl text-sm font-bold">
+            <input type="text" id="bkEditTitle" required placeholder="예: 완자 고등 지구과학 (2022개정)" class="w-full px-3 py-2.5 rounded-xl text-sm font-bold">
           </div>
         </div>
 
@@ -1619,7 +1648,7 @@
           <!-- A) 책 페이지 모드 -->
           <div id="bkPageModeBox" class="space-y-2">
             <div class="flex items-center gap-1.5">
-              <span class="text-[11px] font-extrabold ap-sub shrink-0">책 p.</span>
+              <span id="bkBookPageLabel" class="text-[11px] font-extrabold ap-sub shrink-0">책 p.</span>
               <input type="number" id="bkEditBookPage" min="0" inputmode="numeric" placeholder="120"
                 oninput="updateBookModalPreview()"
                 class="flex-1 min-w-0 px-3 py-2.5 rounded-xl text-sm font-extrabold tabular-nums text-center">
@@ -1636,11 +1665,11 @@
           <div id="bkCountModeBox" class="space-y-2">
             <div class="grid grid-cols-2 gap-2.5">
               <div>
-                <label class="block text-[11px] font-bold ap-sub mb-1">푼 쪽수 (p)</label>
+                <label id="bkCountLabelCur" class="block text-[11px] font-bold ap-sub mb-1">푼 쪽수 (p)</label>
                 <input type="number" id="bkEditCur" min="0" oninput="updateBookModalPreview()" class="w-full px-3 py-2.5 rounded-xl text-sm font-extrabold tabular-nums">
               </div>
               <div>
-                <label class="block text-[11px] font-bold ap-sub mb-1">시험범위 쪽수 (p)</label>
+                <label id="bkCountLabelTot" class="block text-[11px] font-bold ap-sub mb-1">목표 범위 쪽수 (p)</label>
                 <input type="number" id="bkEditTot" min="1" oninput="updateBookModalPreview()" class="w-full px-3 py-2.5 rounded-xl text-sm font-bold tabular-nums">
               </div>
             </div>
@@ -1660,7 +1689,7 @@
         </div>
 
         <div>
-          <label class="block text-[11px] font-bold ap-sub mb-1">📏 시험범위 구간 (책 페이지 · 선택)</label>
+          <label class="block text-[11px] font-bold ap-sub mb-1">📏 목표 범위 구간 (책 페이지 · 선택)</label>
           <input type="text" id="bkEditRanges" placeholder="예: 75-98, 114-127, 136-157" oninput="refreshBookModalMode()"
             class="w-full px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold tabular-nums">
           <p id="bkRangesHint" class="text-[10px] font-bold ap-muted mt-1 leading-snug">구간을 넣으면 책 페이지로 자동 계산해요. 비우면 푼 쪽수를 그대로 씁니다.</p>
@@ -1839,7 +1868,7 @@
     /* -------------------------------------------------------------------
        1. 핵심 상수 및 초기 데이터
     ------------------------------------------------------------------- */
-    const EXAM_START_DATE = '2026-12-09';
+    const PLAN_GOAL_DATE = '2027-01-31';   // 1월 말 목표 마감일
     const DAY_NAMES = ['월', '화', '수', '목', '금', '토', '일'];
     const GRID_START_MIN = 8 * 60;  // 08:00
     const GRID_END_MIN = 24 * 60;   // 24:00
@@ -1858,6 +1887,7 @@
       CHECKS: 'unyango_v5_checks',
       TODOS: 'unyango_v5_todos',
       BOOKS: 'unyango_v5_books',
+      HOMEWORK: 'unyango_v5_homework',
       THEME: 'unyango_v5_theme',
       TT_MODE: 'unyango_v5_tt_mode',
       WEEK_ZOOM: 'unyango_v5_week_zoom',
@@ -1890,12 +1920,13 @@
 
     // 과목별 라이트/다크 고가독성 테마
     const CAT_STYLES = {
-      school:   { label: '학교',     accent: '#64748b', lightBg: '#f1f5f9', lightText: '#1e293b', darkBg: 'rgba(100,116,139,0.22)', darkText: '#f1f5f9' },
+      school:   { label: '학교',      accent: '#64748b', lightBg: '#f1f5f9', lightText: '#1e293b', darkBg: 'rgba(100,116,139,0.22)', darkText: '#f1f5f9' },
       academy:  { label: '학원 수업', accent: '#4f46e5', lightBg: '#eef2ff', lightText: '#312e81', darkBg: 'rgba(99,102,241,0.26)',  darkText: '#e0e7ff' },
-      society:  { label: '통합사회2', accent: '#d97706', lightBg: '#fffbeb', lightText: '#78350f', darkBg: 'rgba(245,158,11,0.22)',  darkText: '#fef3c7' },
-      science:  { label: '통합과학2', accent: '#059669', lightBg: '#ecfdf5', lightText: '#064e3b', darkBg: 'rgba(16,185,129,0.22)',  darkText: '#d1fae5' },
-      history:  { label: '한국사2',   accent: '#e11d48', lightBg: '#fff1f2', lightText: '#881337', darkBg: 'rgba(244,63,94,0.24)',   darkText: '#ffe4e6' },
+      earth:    { label: '지구과학',  accent: '#059669', lightBg: '#ecfdf5', lightText: '#064e3b', darkBg: 'rgba(16,185,129,0.22)',  darkText: '#d1fae5' },
+      physics:  { label: '물리학',    accent: '#2563eb', lightBg: '#eff6ff', lightText: '#1e3a8a', darkBg: 'rgba(59,130,246,0.24)',  darkText: '#dbeafe' },
+      english:  { label: '영어',      accent: '#e11d48', lightBg: '#fff1f2', lightText: '#881337', darkBg: 'rgba(244,63,94,0.24)',   darkText: '#ffe4e6' },
       homework: { label: '숙제·복습', accent: '#7c3aed', lightBg: '#f5f3ff', lightText: '#4c1d95', darkBg: 'rgba(139,92,246,0.24)',  darkText: '#ede9fe' },
+      rest:     { label: '휴식',      accent: '#d97706', lightBg: '#fffbeb', lightText: '#78350f', darkBg: 'rgba(245,158,11,0.22)',  darkText: '#fef3c7' },
       other:    { label: '기타',      accent: '#0284c7', lightBg: '#f0f9ff', lightText: '#0c4a6e', darkBg: 'rgba(14,165,233,0.24)',  darkText: '#e0f2fe' }
     };
 
@@ -1914,74 +1945,87 @@
       { hex: '#334155', name: '슬레이트' }
     ];
 
-    // 기본 스케줄 데이터
+    // 기본 스케줄 데이터 — 겨울방학 1월 말 목표 플랜 (쉬는 시간 넉넉히!)
     const DEFAULT_EVENTS = [
-      // 월 (0)
-      { id: 'm1', day: 0, start: '08:30', end: '17:00', cat: 'school',   title: '학교 수업', book: '자투리: 영단어 암기', desc: '쉬는 시간·점심시간 영단어 및 시험 범위 프린트 점검', color: '' },
-      { id: 'm2', day: 0, start: '18:00', end: '20:00', cat: 'academy',  title: '영어 학원', book: '영어 학원 교재', desc: '12/14(월) 공통영어2 대비 본문 변형 및 어법 정리', color: '' },
-      { id: 'm3', day: 0, start: '20:30', end: '22:00', cat: 'society',  title: '통합사회2 집중', book: '자이스토리 사회', desc: '시험 첫날(12/9) 최우선 과목! 헷갈리는 선지 형광펜 표시', color: '' },
-      { id: 'm4', day: 0, start: '22:00', end: '23:40', cat: 'science',  title: '통합과학2 & 영단어', book: '완자 / 완자 기출픽 과학', desc: '완자 핵심 개념 확인 후 기출픽 유형 풀이 + 영단어 20분', color: '' },
+      // 월 (0) — 학교 7교시 · 영어 학원 · 지구과학 + 물리학
+      { id: 'm1', day: 0, start: '08:30', end: '16:50', cat: 'school',   title: '학교 수업', book: '', desc: '학기 중 시간표 · 겨울방학 기간에는 이 시간이 자유 시간이 돼요', color: '' },
+      { id: 'm2', day: 0, start: '16:50', end: '18:00', cat: 'rest',     title: '하교 · 저녁 · 휴식', book: '', desc: '바로 공부하지 말고 저녁 먹고 푹 쉬어요', color: '' },
+      { id: 'm3', day: 0, start: '18:00', end: '20:00', cat: 'academy',  title: '영어 학원', book: '학원 교재', desc: '정규 수업 · 오늘 학원 숙제는 오늘 탭에서 체크', color: '' },
+      { id: 'm4', day: 0, start: '20:00', end: '20:30', cat: 'rest',     title: '간식 · 휴식', book: '', desc: '학원 끝나고 30분 숨 고르기', color: '' },
+      { id: 'm5', day: 0, start: '20:30', end: '22:00', cat: 'earth',    title: '완자 지구과학', book: '완자 고등 지구과학 · 인강 2강 + 9~10쪽', desc: '1월 말 완북 주력 · 오준석 완자 개념 완성 2강 + 개념 4~5쪽 + 문제 4~5쪽', color: '' },
+      { id: 'm6', day: 0, start: '22:00', end: '22:55', cat: 'physics',  title: '완자 물리학', book: '완자 고등 물리학 · 인강 1강 + 5~6쪽', desc: '병행(월·수·금) · 신승환 완자 물리학 1강 + 5~6쪽 (1월 말 1단원 완주 목표)', color: '' },
+      { id: 'm7', day: 0, start: '22:55', end: '24:00', cat: 'rest',     title: '자유 · 취침', book: '', desc: '오늘 공부 끝! 폰·게임·산책 자유롭게, 일찍 자요', color: '' },
 
-      // 화 (1)
-      { id: 't1', day: 1, start: '08:30', end: '17:00', cat: 'school',   title: '학교 수업', book: '자투리: 수학 오답 확인', desc: '하교 직후 수학 학원이므로 간식 챙겨서 바로 이동', color: '' },
-      { id: 't2', day: 1, start: '17:20', end: '20:20', cat: 'academy',  title: '수학 학원', book: '공통수학2 교재', desc: '12/10(목) 공통수학2(논) 대비 실전 및 논술형 연습', color: '' },
-      { id: 't3', day: 1, start: '21:10', end: '22:30', cat: 'homework', title: '수학 학원 숙제', book: '수학 당일 숙제', desc: '수업 직후 기억이 선명할 때 당일 숙제와 오답 마무리', color: '' },
-      { id: 't4', day: 1, start: '22:30', end: '23:40', cat: 'science',  title: '통합과학2 기출', book: '완자 기출픽 과학', desc: '내신 빈출 계산·실험 자료 해석 문제 집중 풀이', color: '' },
+      // 화 (1) — 학교 7교시 · 수학 학원 · 지구과학
+      { id: 't1', day: 1, start: '08:30', end: '16:50', cat: 'school',   title: '학교 수업', book: '', desc: '학기 중 시간표 · 겨울방학 기간에는 이 시간이 자유 시간이 돼요', color: '' },
+      { id: 't2', day: 1, start: '16:50', end: '17:20', cat: 'rest',     title: '간식 · 이동', book: '', desc: '수학 학원 가기 전 물·간식 챙기기', color: '' },
+      { id: 't3', day: 1, start: '17:20', end: '20:20', cat: 'academy',  title: '수학 학원', book: '학원 교재', desc: '정규 수업 (17:20~20:20) · 숙제는 오늘 탭에서 체크', color: '' },
+      { id: 't4', day: 1, start: '20:20', end: '21:00', cat: 'rest',     title: '저녁 · 휴식', book: '', desc: '40분 저녁 먹고 쉬는 시간', color: '' },
+      { id: 't5', day: 1, start: '21:00', end: '22:30', cat: 'earth',    title: '완자 지구과학', book: '완자 고등 지구과학 · 인강 2강 + 9~10쪽', desc: '1월 말 완북 주력 · 오준석 완자 개념 완성 2강 + 개념 4~5쪽 + 문제 4~5쪽', color: '' },
+      { id: 't6', day: 1, start: '22:30', end: '24:00', cat: 'rest',     title: '자유 · 취침', book: '', desc: '오늘 공부 끝! 푹 쉬고 내일 수업 준비해요', color: '' },
 
-      // 수 (2)
-      { id: 'w1', day: 2, start: '08:30', end: '17:00', cat: 'school',   title: '학교 수업', book: '자투리: 영단어·문법', desc: '수요일 저녁 17:10~19:20이 학원 숙제 골든타임!', color: '' },
-      { id: 'w2', day: 2, start: '17:10', end: '19:20', cat: 'homework', title: '숙제 골든타임 (수·영)', book: '수학·영어 학원 숙제', desc: '수학 숙제 마감 + 영어 학원 출발 전 영어 숙제 완성', color: '' },
-      { id: 'w3', day: 2, start: '20:00', end: '22:00', cat: 'academy',  title: '영어 학원', book: '영어 학원 교재', desc: '공통영어2 서술형 영작·어휘 집중 수업', color: '' },
-      { id: 'w4', day: 2, start: '22:20', end: '23:40', cat: 'society',  title: '통합사회2 문풀', book: '자이스토리 사회', desc: '도표·사례 분석 문제 집중 풀이 및 오답 선지 정리', color: '' },
+      // 수 (2) — 학교 7교시 · 지구과학 + 물리학 · 영어 학원(클리닉)
+      { id: 'w1', day: 2, start: '08:30', end: '16:50', cat: 'school',   title: '학교 수업', book: '', desc: '학기 중 시간표 · 겨울방학 기간에는 이 시간이 자유 시간이 돼요', color: '' },
+      { id: 'w2', day: 2, start: '17:00', end: '18:30', cat: 'earth',    title: '완자 지구과학', book: '완자 고등 지구과학 · 인강 2강 + 9~10쪽', desc: '1월 말 완북 주력 · 오준석 완자 개념 완성 2강 + 개념 4~5쪽 + 문제 4~5쪽', color: '' },
+      { id: 'w3', day: 2, start: '18:35', end: '19:30', cat: 'physics',  title: '완자 물리학', book: '완자 고등 물리학 · 인강 1강 + 5~6쪽', desc: '병행(월·수·금) · 신승환 완자 물리학 1강 + 5~6쪽 (1월 말 1단원 완주 목표)', color: '' },
+      { id: 'w4', day: 2, start: '19:30', end: '20:00', cat: 'rest',     title: '저녁 · 휴식', book: '', desc: '영어 학원 가기 전 30분 저녁·환기', color: '' },
+      { id: 'w5', day: 2, start: '20:00', end: '22:00', cat: 'academy',  title: '영어 학원 (클리닉)', book: '학원 교재', desc: '영어 클리닉 수업 (20:00~22:00)', color: '' },
+      { id: 'w6', day: 2, start: '22:00', end: '24:00', cat: 'rest',     title: '자유 · 취침', book: '', desc: '학원 끝! 남은 밤은 완전 자유 시간', color: '' },
 
-      // 목 (3)
-      { id: 'th1', day: 3, start: '08:30', end: '16:00', cat: 'school',   title: '학교 수업', book: '자투리: 한국사 연표', desc: '목요일은 4시 하교 · 남는 오후에 수학 숙제 미리 끝내기', color: '' },
-      { id: 'th2', day: 3, start: '17:20', end: '20:20', cat: 'academy',  title: '수학 학원', book: '공통수학2 교재', desc: '고난도 문항 질문 해결 및 풀이 과정 점검', color: '' },
-      { id: 'th3', day: 3, start: '21:10', end: '22:30', cat: 'homework', title: '수학 학원 숙제', book: '수학 당일 숙제', desc: '토요일 학원 전 밀리지 않게 핵심 유형 1차 완성', color: '' },
-      { id: 'th4', day: 3, start: '22:30', end: '23:40', cat: 'history',  title: '한국사2 핵심 흐름', book: '1등급마스터 한국사', desc: '시험 마지막 날 과목 · 평일은 핵심 흐름과 대표 기출 위주', color: '' },
+      // 목 (3) — 학교 4시 · 수학 학원 · 지구과학
+      { id: 'th1', day: 3, start: '08:30', end: '16:00', cat: 'school',   title: '학교 수업', book: '', desc: '학기 중 시간표 · 겨울방학 기간에는 이 시간이 자유 시간이 돼요', color: '' },
+      { id: 'th2', day: 3, start: '16:00', end: '17:20', cat: 'rest',     title: '휴식 · 저녁', book: '', desc: '80분 넉넉한 휴식 · 배고프면 미리 저녁 먹기', color: '' },
+      { id: 'th3', day: 3, start: '17:20', end: '20:20', cat: 'academy',  title: '수학 학원', book: '학원 교재', desc: '정규 수업 (17:20~20:20) · 숙제는 오늘 탭에서 체크', color: '' },
+      { id: 'th4', day: 3, start: '20:20', end: '21:00', cat: 'rest',     title: '간식 · 휴식', book: '', desc: '학원 끝나고 40분 쉬기', color: '' },
+      { id: 'th5', day: 3, start: '21:00', end: '22:30', cat: 'earth',    title: '완자 지구과학', book: '완자 고등 지구과학 · 인강 2강 + 9~10쪽', desc: '1월 말 완북 주력 · 오준석 완자 개념 완성 2강 + 개념 4~5쪽 + 문제 4~5쪽', color: '' },
+      { id: 'th6', day: 3, start: '22:30', end: '24:00', cat: 'rest',     title: '자유 · 취침', book: '', desc: '오늘 공부 끝! 푹 쉬어요', color: '' },
 
-      // 금 (4)
-      { id: 'f1', day: 4, start: '08:30', end: '16:00', cat: 'school',   title: '학교 수업', book: '자투리: 사·과 오답 복습', desc: '금요일은 4시 하교 · 주중 틀린 사회·과학 문제 눈으로 빠르게 회독', color: '' },
-      { id: 'f2', day: 4, start: '18:00', end: '20:00', cat: 'academy',  title: '영어 학원', book: '영어 학원 교재', desc: '주간 테스트 및 변형 문제 실전 연습', color: '' },
-      { id: 'f3', day: 4, start: '20:30', end: '22:00', cat: 'science',  title: '통합과학2 개념·유형', book: '완자 / 완자 기출픽 과학', desc: '주중 취약 단원 완자 복습 후 기출픽 마무리', color: '' },
-      { id: 'f4', day: 4, start: '22:00', end: '23:40', cat: 'history',  title: '한국사2 기출 정리', book: '1등급마스터 / 자이스토리', desc: '사료 핵심 키워드 밑줄 치며 연대기 암기', color: '' },
+      // 금 (4) — 학교 4시 · 물리학 · 영어 학원 · 20시 이후 완전 휴식
+      { id: 'f1', day: 4, start: '08:30', end: '16:00', cat: 'school',   title: '학교 수업', book: '', desc: '학기 중 시간표 · 겨울방학 기간에는 이 시간이 자유 시간이 돼요', color: '' },
+      { id: 'f2', day: 4, start: '16:10', end: '17:05', cat: 'physics',  title: '완자 물리학', book: '완자 고등 물리학 · 인강 1강 + 5~6쪽', desc: '병행(월·수·금) · 신승환 완자 물리학 1강 + 5~6쪽 (1월 말 1단원 완주 목표)', color: '' },
+      { id: 'f3', day: 4, start: '17:05', end: '18:00', cat: 'rest',     title: '저녁 · 휴식', book: '', desc: '영어 학원 가기 전 55분 저녁·휴식', color: '' },
+      { id: 'f4', day: 4, start: '18:00', end: '20:00', cat: 'academy',  title: '영어 학원', book: '학원 교재', desc: '정규 수업 · 오늘 학원 숙제는 오늘 탭에서 체크', color: '' },
+      { id: 'f5', day: 4, start: '20:00', end: '24:00', cat: 'rest',     title: '주말 시작 · 완전 휴식', book: '', desc: '금요일 20시 이후는 아무것도 안 해요! 주말 시작', color: '' },
 
-      // 토 (5)
-      { id: 'sa1', day: 5, start: '09:30', end: '11:00', cat: 'homework', title: '수학 숙제 마감', book: '수학 학원 숙제', desc: '학원 가기 전 질문할 문제 표시 및 숙제 최종 점검', color: '' },
-      { id: 'sa2', day: 5, start: '11:30', end: '13:30', cat: 'academy',  title: '수학 학원', book: '공통수학2 교재', desc: '주간 실전 모의 점검 및 취약 유형 클리닉', color: '' },
-      { id: 'sa3', day: 5, start: '14:30', end: '17:30', cat: 'science',  title: '통합과학2 집중 공략', book: '기출픽 오답 + 1등급마스터', desc: '기출픽 오답 완전 정복 + 1등급마스터 고난도·서술형 선별 풀이', color: '' },
-      { id: 'sa4', day: 5, start: '19:00', end: '21:30', cat: 'society',  title: '통합사회2 집중 마감', book: '자이스토리 사회', desc: '주간 목표 분량 100% 마감 및 오답 선지 직접 고쳐 쓰기', color: '' },
-      { id: 'sa5', day: 5, start: '21:30', end: '23:00', cat: 'homework', title: '영어 숙제 · 주간 보충', book: '영어 학원 숙제', desc: '월요일 영어 학원 숙제 선처리 + 밀린 주간 분량 보충', color: '' },
+      // 토 (5) — 수학 학원 · 지구과학 · 영어 모의고사 · 저녁 이후 완전 휴식
+      { id: 'sa1', day: 5, start: '09:00', end: '11:00', cat: 'rest',     title: '주말 아침 · 자유', book: '', desc: '늦잠 자거나 좋아하는 거 하며 여유롭게 시작', color: '' },
+      { id: 'sa2', day: 5, start: '11:00', end: '13:30', cat: 'academy',  title: '수학 학원', book: '학원 교재', desc: '정규 수업 (11:00~13:30) · 숙제는 오늘 탭에서 체크', color: '' },
+      { id: 'sa3', day: 5, start: '13:30', end: '14:30', cat: 'rest',     title: '점심 · 휴식', book: '', desc: '맛있는 점심 먹고 1시간 푹 쉬기', color: '' },
+      { id: 'sa4', day: 5, start: '14:30', end: '16:00', cat: 'earth',    title: '완자 지구과학', book: '완자 고등 지구과학 · 인강 2강 + 9~10쪽', desc: '1월 말 완북 주력 · 오준석 완자 개념 완성 2강 + 개념 4~5쪽 + 문제 4~5쪽', color: '' },
+      { id: 'sa5', day: 5, start: '16:00', end: '16:30', cat: 'rest',     title: '간식 · 휴식', book: '', desc: '모의고사 풀기 전 30분 환기', color: '' },
+      { id: 'sa6', day: 5, start: '16:30', end: '18:10', cat: 'english',  title: '마더텅 고2 영어 모의고사', book: '마더텅 고2 영어 모의고사 · 1회분', desc: '70분 실전 풀이 + 30분 오답·어휘 정리 (1월 말 완북 목표)', color: '' },
+      { id: 'sa7', day: 5, start: '18:10', end: '24:00', cat: 'rest',     title: '저녁 · 자유 · 취침', book: '', desc: '오늘 할 거 다 했어요! 저녁부터 토요일 밤은 완전 자유', color: '' },
 
-      // 일 (6)
-      { id: 'su1', day: 6, start: '09:30', end: '10:30', cat: 'homework', title: '국어 직전 복습', book: '공통국어2 교재', desc: '지난주 학습 작품·문법 핵심 훑고 학원 출발 준비', color: '' },
-      { id: 'su2', day: 6, start: '11:00', end: '13:00', cat: 'academy',  title: '국어 학원 (오전)', book: '공통국어2 교재', desc: '12/15(화) 공통국어2 문학·문법 집중 수업', color: '' },
-      { id: 'su3', day: 6, start: '14:00', end: '16:00', cat: 'academy',  title: '국어 학원 (오후)', book: '공통국어2 교재', desc: '내신 변형 문제 풀이 및 클리닉', color: '' },
-      { id: 'su4', day: 6, start: '16:30', end: '18:30', cat: 'homework', title: '국어 복습 · 숙제', book: '국어 당일 숙제', desc: '평일 국어 부담을 없애기 위해 당일 저녁 몰아서 끝내기', color: '' },
-      { id: 'su5', day: 6, start: '19:30', end: '21:30', cat: 'history',  title: '한국사2 집중 문풀', book: '자이스토리 한국사', desc: '취약 단원 집중 문풀 및 오답 사료 정리', color: '' },
-      { id: 'su6', day: 6, start: '21:30', end: '23:00', cat: 'society',  title: '사·과 주간 오답 백지복습', book: '자이스토리 / 완자 오답', desc: '이번 주 틀린 사회·과학 개념 백지 인출 테스트', color: '' }
+      // 일 (6) — 영어 모의고사 · 국어 학원 · 16시 이후 완전 휴식
+      { id: 'su1', day: 6, start: '09:00', end: '10:40', cat: 'english',  title: '마더텅 고2 영어 모의고사', book: '마더텅 고2 영어 모의고사 · 1회분', desc: '70분 실전 풀이 + 30분 오답·어휘 정리 (1월 말 완북 목표)', color: '' },
+      { id: 'su2', day: 6, start: '10:40', end: '11:00', cat: 'rest',     title: '준비 · 이동', book: '', desc: '국어 학원 가기 전 가볍게 정리', color: '' },
+      { id: 'su3', day: 6, start: '11:00', end: '13:00', cat: 'academy',  title: '국어 학원 (오전)', book: '학원 교재', desc: '오전 정규 수업 (11:00~13:00)', color: '' },
+      { id: 'su4', day: 6, start: '13:00', end: '14:00', cat: 'rest',     title: '점심 · 휴식', book: '', desc: '점심 먹고 1시간 휴식', color: '' },
+      { id: 'su5', day: 6, start: '14:00', end: '16:00', cat: 'academy',  title: '국어 학원 (오후)', book: '학원 교재', desc: '오후 정규 수업 (14:00~16:00)', color: '' },
+      { id: 'su6', day: 6, start: '16:00', end: '24:00', cat: 'rest',     title: '완전 휴식 · 자유', book: '', desc: '일요일 16시 이후는 아무것도 안 해요! 푹 쉬고 다음 주 준비', color: '' }
     ];
 
-    // 기본 교재 6권 — totalPage는 2학기 기말 시험범위에 해당하는 쪽수,
-    // location은 교재 실제 페이지 범위(목차 기준)를 적는다.
+    // 기본 교재 3권 — 2027년 1월 말 목표 (지구과학 완북 · 물리학 1단원 · 영어 모의고사)
+    // totalPage는 목표 범위 쪽수(영어는 회차), location은 교재 정보 메모.
     const DEFAULT_BOOKS = [
-      { id: 'b1', subject: '통합사회2', title: '자이스토리 통합사회2', currentPage: 0, totalPage: 60, ranges: [[75, 98], [114, 127], [136, 157]], lastBookPage: null, location: '범위 p.75~157 · 8소단원 60쪽', note: '07 합리적 선택 p.75~83 / 08 자산 관리 84~91 / 09 국제무역 92~98 / 11 평화 114~119 / 12 남북 분단 120~127 / 13 인구 136~144 / 14 에너지 145~152 / 15 미래사회 153~157' },
-      { id: 'b2', subject: '통합과학2', title: '완자 통합과학2', currentPage: 0, totalPage: 72, ranges: [[64, 89], [100, 119], [140, 165]], lastBookPage: null, location: '범위 p.64~165 · 7소단원 72쪽', note: 'I-2-02 산·염기와 중화반응 p.64~77 / I-2-03 물질 변화와 에너지 출입 78~89 / II-1-01 생물과 환경 100~109 / II-1-02 생태계평형 110~119 / II-2-01 태양 에너지 140~145 / II-2-02 발전과 에너지원 146~155 / II-2-03 에너지 효율 156~165' },
-      { id: 'b3', subject: '통합과학2', title: '완자 기출픽 통합과학2', currentPage: 0, totalPage: 144, location: '범위 쪽수 미확인 · 본책 144쪽', note: '06 산과 염기 / 07 중화 반응 / 08 물질 변화와 에너지 출입 / 09 생물과 환경 / 10 생태계평형 / 13 태양 에너지 / 14 발전과 에너지원 / 15 에너지 효율 · 11·12는 1차 범위' },
-      { id: 'b4', subject: '통합과학2', title: '올백 1등급 마스터 통합과학2', currentPage: 0, totalPage: 256, location: '범위 쪽수 미확인 · 전체 256쪽', note: '04 산화·환원 / 05 산·염기 중화 반응 / 06 물질 변화와 에너지 출입 / 07 생물과 환경 / 08 생태계평형 / 10 태양 에너지 / 11 전기 생산의 원리 / 12 에너지 효율·신재생 · 09는 1차 범위' },
-      { id: 'b5', subject: '한국사2',   title: '올백 1등급 마스터 한국사2', currentPage: 0, totalPage: 208, location: '범위 쪽수 미확인 · 전체 208쪽', note: 'II 대한민국의 발전 01~05 / III 오늘날의 대한민국 01~03 전체' },
-      { id: 'b6', subject: '한국사2',   title: '자이스토리 내신한국사2', currentPage: 0, totalPage: 76, ranges: [[74, 121], [128, 155]], lastBookPage: null, location: '범위 p.74~155 · 7소단원 76쪽', note: '06 냉전 체제·정부 수립 p.74~85 / 07 6·25와 분단 고착 86~95 / 08 민주화 96~109 / 09 산업화 110~121 / 10 6월 항쟁 이후 128~135 / 11 외환 위기 136~143 / 12 분단 극복·동아시아 평화 144~155' }
+      { id: 'b1', subject: '지구과학', title: '완자 고등 지구과학 (2022개정)', currentPage: 0, totalPage: 319, ranges: [[10, 328]], lastBookPage: null, location: '본문 p.10~328 (319쪽) · 정답친해 136쪽', note: '목표(1월 말 완북): 하루 9~10쪽(개념 4~5쪽+문제 4~5쪽) + 오준석 완자 개념 완성 하루 2강(총 67강)' },
+      { id: 'b2', subject: '물리학', title: '완자 고등 물리학 (2022개정)', currentPage: 0, totalPage: 295, ranges: [[10, 304]], lastBookPage: null, location: '본문 p.10~304 (295쪽) · 정답친해 136쪽', note: '병행(월·수·금): 회당 5~6쪽 + 신승환 완자 물리학 1강(총 66강) · 1월 말까지 1단원 완주 목표' },
+      { id: 'b3', subject: '영어', title: '마더텅 고2 영어 모의고사 (12회)', currentPage: 0, totalPage: 12, ranges: [[1, 12]], lastBookPage: null, unit: '회', location: '총 12회 (540문항) · 회차 기준 입력', note: '주 2회(토·일): 회당 1회분(70분 실전 + 30분 오답·어휘) · 1월 말 완북 목표' }
     ];
+
+    // 회차 단위 교재(영어 모의고사)는 '쪽' 대신 '회'로 표시한다
+    function bookUnit(b) { return (b && b.unit === '회') ? '회' : '쪽'; }
+    function isRoundBook(b) { return bookUnit(b) === '회'; }
 
     /* __BOOK_RANGE_CORE_START__
-       시험범위 구간 ↔ 책 페이지 자동 계산 핵심 (DOM·앱 상태를 건드리지 않는 순수 함수 모음)
+       목표 범위 구간 ↔ 책 페이지 자동 계산 핵심 (DOM·앱 상태를 건드리지 않는 순수 함수 모음)
        - ranges: 책 실제 페이지 번호 구간 [[시작, 끝], ...]
        - lastBookPage: 사용자가 입력한 "책 몇 쪽까지 풀었나" 페이지
-       - currentPage: 그중 시험범위에 해당하는 쪽수(= 자동 계산값), totalPage: 시험범위 총 쪽수 */
+       - currentPage: 그중 목표 범위에 해당하는 쪽수(= 자동 계산값), totalPage: 목표 범위 총 쪽수 */
     const DEFAULT_EXAM_RANGES = {
-      b1: [[75, 98], [114, 127], [136, 157]],   // 자이스토리 통합사회2 · 24+14+22 = 60쪽
-      b2: [[64, 89], [100, 119], [140, 165]],   // 완자 통합과학2 · 26+20+26 = 72쪽
-      b6: [[74, 121], [128, 155]]               // 자이스토리 내신한국사2 · 48+28 = 76쪽
+      b1: [[10, 328]],   // 완자 고등 지구과학 · 319쪽
+      b2: [[10, 304]],   // 완자 고등 물리학 · 295쪽
+      b3: [[1, 12]]      // 마더텅 고2 영어 모의고사 · 12회
     };
 
     function normalizeRanges(list) {
@@ -2034,9 +2078,10 @@
       return normalizeRanges(ranges).reduce((acc, r) => acc + (r[1] - r[0] + 1), 0);
     }
 
-    function rangesLabel(ranges) {
+    function rangesLabel(ranges, unit) {
       const rs = normalizeRanges(ranges);
       if (!rs.length) return '';
+      if (unit === '회') return rs.map(r => r[0] + '~' + r[1]).join(' · ') + '회';
       return rs.map(r => 'p.' + r[0] + '~' + r[1]).join(' · ');
     }
 
@@ -2046,9 +2091,9 @@
       if (DEFAULT_EXAM_RANGES[book.id]) return DEFAULT_EXAM_RANGES[book.id];
       const t = String(book.title || '').replace(/\s+/g, '');
       const subj = String(book.subject || '');
-      if (t.indexOf('자이스토리') !== -1 && subj.indexOf('통합사회') !== -1) return DEFAULT_EXAM_RANGES.b1;
-      if (t.indexOf('자이스토리') !== -1 && subj.indexOf('한국사') !== -1) return DEFAULT_EXAM_RANGES.b6;
-      if (t.indexOf('완자') !== -1 && t.indexOf('기출픽') === -1 && subj.indexOf('통합과학') !== -1) return DEFAULT_EXAM_RANGES.b2;
+      if (t.indexOf('완자') !== -1 && subj.indexOf('지구과학') !== -1) return DEFAULT_EXAM_RANGES.b1;
+      if (t.indexOf('완자') !== -1 && subj.indexOf('물리학') !== -1) return DEFAULT_EXAM_RANGES.b2;
+      if (t.indexOf('마더텅') !== -1 && subj.indexOf('영어') !== -1) return DEFAULT_EXAM_RANGES.b3;
       return null;
     }
 
@@ -2059,7 +2104,7 @@
       return def ? normalizeRanges(def) : [];
     }
 
-    // 책 페이지 → 시험범위 중 푼 쪽수 / 진도율
+    // 책 페이지 → 목표 범위 중 푼 쪽수 / 진도율
     function calcBookProgress(ranges, bookPage) {
       const rs = normalizeRanges(ranges);
       const total = rs.reduce((acc, r) => acc + (r[1] - r[0] + 1), 0);
@@ -2087,42 +2132,64 @@
     }
 
     // 계산 결과를 사람이 읽는 한 줄 안내로
-    function bookProgressHint(calc) {
+    function bookProgressHint(calc, unit) {
       if (!calc || !calc.total) return '';
-      if (calc.complete) return '🎉 시험범위 완북!';
-      if (calc.beforeStart) return `아직 범위 시작 전 · p.${calc.firstStart}부터`;
-      if (calc.inGap) return `p.${calc.completedTo}까지 완료 · 다음 범위 p.${calc.nextStart}~`;
-      if (calc.inside) return `p.${calc.page} 진행 중 · 이 구간 p.${calc.currentRangeEnd}까지`;
-      return `남은 ${calc.remaining}쪽`;
+      const u = unit === '회' ? '회' : '쪽';
+      const fmt = v => u === '회' ? v + '회차' : 'p.' + v;
+      if (calc.complete) return '🎉 목표 완북!';
+      if (calc.beforeStart) return `아직 시작 전 · ${fmt(calc.firstStart)}부터`;
+      if (calc.inGap) return `${fmt(calc.completedTo)}까지 완료 · 다음 ${fmt(calc.nextStart)}~`;
+      if (calc.inside) return `${fmt(calc.page)} 진행 중 · 이 구간 ${fmt(calc.currentRangeEnd)}까지`;
+      return `남은 ${calc.remaining}${u}`;
     }
     /* __BOOK_RANGE_CORE_END__ */
 
-    // 기본 투두·수행평가 예시
+    // 기본 투두 — 1월 말 목표 첫 시작용
     const DEFAULT_TODOS = [
       {
         id: 'td1',
-        type: 'period',
-        subject: '통합과학2',
-        title: '[예시] 수행평가 보고서 작성·제출',
-        startDate: '2026-11-20',
-        dueDate: '2026-11-27',
-        memo: '눌러서 본인 수행평가 일정으로 수정하거나 삭제하세요',
+        type: 'normal',
+        subject: '지구과학',
+        title: '완자 지구과학 인강(오준석 완자 개념 완성) 확인 & 첫 강 시작',
+        startDate: '2026-12-21',
+        dueDate: '2026-12-22',
+        memo: '인강 목록에서 강좌를 확인하고 1~2강 듣고 본문 p.10~18 풀기',
         done: false,
         priority: 'high',
-        subtasks: [
-          { id: 'st1', text: '주제 선정 및 자료 조사', done: false },
-          { id: 'st2', text: '초안 작성 및 검토', done: false },
-          { id: 'st3', text: '최종 파일 제출', done: false }
-        ]
+        subtasks: []
       },
       {
         id: 'td2',
         type: 'normal',
-        subject: '통합사회2',
-        title: '교재 6권 실제 시험범위 총 쪽수 입력하기',
-        startDate: '2026-11-20',
-        dueDate: '2026-11-21',
-        memo: '교재 탭에서 각 교재의 실제 쪽수를 맞추면 진도율이 정확해져요',
+        subject: '물리학',
+        title: '완자 물리학 인강(신승환 완자 물리학) 확인 & 첫 강 시작',
+        startDate: '2026-12-21',
+        dueDate: '2026-12-23',
+        memo: '월·수·금 병행 · 첫 강 + 본문 p.10~15 풀기',
+        done: false,
+        priority: 'med',
+        subtasks: []
+      },
+      {
+        id: 'td3',
+        type: 'normal',
+        subject: '영어',
+        title: '마더텅 고2 영어 모의고사 1회 실전 풀이',
+        startDate: '2026-12-21',
+        dueDate: '2026-12-26',
+        memo: '토요일 16:30~18:10 · 70분 실전 풀이 + 30분 오답·어휘 정리',
+        done: false,
+        priority: 'med',
+        subtasks: []
+      },
+      {
+        id: 'td4',
+        type: 'normal',
+        subject: '기타',
+        title: '오늘 학원 숙제 기록하기',
+        startDate: '2026-12-21',
+        dueDate: '2026-12-21',
+        memo: '오늘 탭의 📝 오늘의 학원 숙제에 수학·영어·국어 숙제를 적고 체크하세요',
         done: false,
         priority: 'med',
         subtasks: []
@@ -2145,15 +2212,44 @@
       return TODO_PRIORITIES.indexOf(todoPriority(t));
     }
 
-    // 2026 2학기 2차 정기시험 시간표 & 오후 전략
-    const EXAM_SCHEDULE = [
-      { dateIso: '2026-12-09', date: '12월 9일 (수)',  time: '11:40~12:30', subj: '3교시 통합사회2', tip: '시험 종료 후 오후~밤 전체를 [공통수학2] 최종 모의풀이 및 오답 복습에 투자!' },
-      { dateIso: '2026-12-10', date: '12월 10일 (목)', time: '11:40~12:30', subj: '3교시 공통수학2(논)', tip: '오후~밤 전체를 [통합과학2] 완자 기출픽·1등급마스터 오답 및 서술형 암기에 올인!' },
-      { dateIso: '2026-12-11', date: '12월 11일 (금)', time: '11:40~12:30', subj: '3교시 통합과학2', tip: '금요일 오후~토요일은 12/14(월) 시험 과목(1교시 원본 확인 + 공통영어2) 집중 대비!' },
-      { dateIso: '2026-12-12', date: '12월 12~13일 (주말)', time: '황금 주말', subj: '영어·국어·한국사 집중', tip: '토: 12/14(월) 1교시 과목 + 공통영어2 완성 / 일: 공통국어2 + 한국사2 기반 다지기!' },
-      { dateIso: '2026-12-14', date: '12월 14일 (월)', time: '09:20 / 11:40', subj: '1교시(원본확인) · 3교시 공통영어2', tip: '하교 후 오후~밤 전체를 [공통국어2] 작품·학습활동·문법 최종 점검에 집중!' },
-      { dateIso: '2026-12-15', date: '12월 15일 (화)', time: '11:40~12:30', subj: '3교시 공통국어2', tip: '마지막 밤! [한국사2] 연표·사료 키워드·자이스토리 오답 선지 총정리!' },
-      { dateIso: '2026-12-16', date: '12월 16일 (수)', time: '10:30~11:20', subj: '2교시 한국사2', tip: '🎉 기말고사 완료! (성적 확인 기간: 12/17(목) ~ 12/21(월))' }
+    // 1월 말 목표 로드맵 (2027 study plan)
+    const GOAL_ROADMAP = [
+      {
+        bookId: 'b1',
+        badge: '주력 · 1월 말 완북',
+        badgeCls: 'bg-emerald-500/15 text-emerald-500',
+        subject: '지구과학',
+        title: '완자 고등 지구과학 (2022개정)',
+        amount: '319쪽 · 본문 p.10~328 · 정답친해 136쪽',
+        pace: '하루 9~10쪽 (개념 4~5쪽 + 문제 4~5쪽)',
+        lecture: '오준석 완자 개념 완성 · 하루 2강 (총 67강)',
+        when: '월~목·토 하루 1블록(90~100분) · 겨울방학엔 금요일 낮에도 1블록 보충',
+        tip: '같은 단원을 인강 2강 → 개념 4~5쪽 → 문제 4~5쪽 순서로 하루에 끝내요. 319쪽을 1월 말까지 끝내려면 주 6회 페이스가 딱 맞아요.'
+      },
+      {
+        bookId: 'b2',
+        badge: '병행 · 1단원 완주',
+        badgeCls: 'bg-blue-500/15 text-blue-500',
+        subject: '물리학',
+        title: '완자 고등 물리학 (2022개정)',
+        amount: '본문 p.10~304 (295쪽) · 정답친해 136쪽 · 목표는 1단원 완주',
+        pace: '회당 5~6쪽',
+        lecture: '신승환 완자 물리학 · 회당 1강 (총 66강)',
+        when: '월·수·금 각 1블록(55~60분)',
+        tip: '지구과학 다음에 짧게 붙는 병행 과목이에요. 1월 말까지 1단원을 끝내고, 여유가 남으면 다음 단원으로 넘어가요.'
+      },
+      {
+        bookId: 'b3',
+        badge: '주 2회 · 1월 말 완북',
+        badgeCls: 'bg-rose-500/15 text-rose-500',
+        subject: '영어',
+        title: '마더텅 고2 영어 모의고사 (12회)',
+        amount: '총 12회 (540문항) · 회차 기준 입력',
+        pace: '회당 1회분 (70분 실전 + 30분 오답·어휘)',
+        lecture: '실전 풀이 → 채점 → 오답·어휘 정리',
+        when: '토 16:30~18:10 · 일 09:00~10:40',
+        tip: '70분 시간을 재고 실전처럼 풀어요. 틀린 문제는 지문에서 근거를 다시 찾고 모르는 단어는 단어장에 옮겨요.'
+      }
     ];
 
     /* -------------------------------------------------------------------
@@ -2181,7 +2277,7 @@
     const SB_URL = 'https://ulaxmsssquhchwuxxdeq.supabase.co';
     const SB_KEY = 'sb_publishable_8jVnRXyQKvvQp73TaKgaug_2WLNWwPL';
     const SB_TABLE = 'planner_kv';
-    const SYNC_KEYS = [KEYS.EVENTS, KEYS.CHECKS, KEYS.TODOS, KEYS.BOOKS, KEYS.PIN_HASH, KEYS.WEEK];
+    const SYNC_KEYS = [KEYS.EVENTS, KEYS.CHECKS, KEYS.TODOS, KEYS.BOOKS, KEYS.HOMEWORK, KEYS.PIN_HASH, KEYS.WEEK];
 
     const sbState = {
       ready: false,      // 첫 클라우드 읽기 완료 여부
@@ -2219,6 +2315,7 @@
         case KEYS.CHECKS: return checkMap;
         case KEYS.TODOS: return todos;
         case KEYS.BOOKS: return books;
+        case KEYS.HOMEWORK: return homework;
         case KEYS.PIN_HASH: return readRawPin();
         case KEYS.WEEK: return weekKey;
         default: return undefined;
@@ -2232,6 +2329,7 @@
         case KEYS.CHECKS: checkMap = val; break;
         case KEYS.TODOS: todos = val; break;
         case KEYS.BOOKS: books = val; break;
+        case KEYS.HOMEWORK: homework = (val && typeof val === 'object' && !Array.isArray(val)) ? val : {}; break;
         case KEYS.WEEK: weekKey = val; break;
         default: break;
       }
@@ -2331,6 +2429,7 @@
         }
 
         if (key === KEYS.EVENTS && !Array.isArray(val)) return;
+        if (key === KEYS.HOMEWORK && (Array.isArray(val) || typeof val !== 'object')) return;
         if (key === KEYS.WEEK) {
           // 주 기준일은 '더 새로운 주'만 채택한다 (기기 시계·오프라인 오차로 과거 키가 되살아나는 것을 방지)
           if (typeof val !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(val)) return;
@@ -2349,7 +2448,7 @@
 
     // 클라우드에 아직 없는 키는 지금 이 기기 값을 그대로 올려 양쪽을 맞춘다
     function seedMissingKeys(cloud) {
-      [KEYS.EVENTS, KEYS.CHECKS, KEYS.TODOS, KEYS.BOOKS].forEach(key => {
+      [KEYS.EVENTS, KEYS.CHECKS, KEYS.TODOS, KEYS.BOOKS, KEYS.HOMEWORK].forEach(key => {
         if (cloud[key] === undefined) queueCloudWrite(key, sbGetLocal(key));
       });
       if (cloud[KEYS.WEEK] === undefined && weekKey) queueCloudWrite(KEYS.WEEK, weekKey);
@@ -2426,6 +2525,9 @@
     let checkMap = readStore(KEYS.CHECKS, {});
     let todos = readStore(KEYS.TODOS, JSON.parse(JSON.stringify(DEFAULT_TODOS)));
     let books = readStore(KEYS.BOOKS, JSON.parse(JSON.stringify(DEFAULT_BOOKS)));
+    let homework = readStore(KEYS.HOMEWORK, {});
+    if (!homework || typeof homework !== 'object' || Array.isArray(homework)) homework = {};
+    let hwDraftSubject = '수학';
     let currentTheme = readStore(KEYS.THEME, 'light');
     let ttMode = readStore(KEYS.TT_MODE, window.innerWidth < 768 ? 'day' : 'week');
     let weekZoom = readStore(KEYS.WEEK_ZOOM, DEFAULT_WEEK_ZOOM);
@@ -2924,7 +3026,7 @@
         if (view) view.classList.toggle('hidden', t !== tab);
         if (nav) nav.classList.toggle('active', t === tab);
       });
-      if (tab === 'home') { renderHomeRings(); renderNowLiveCard(); renderHomeTodayList(); }
+      if (tab === 'home') { renderHomeRings(); renderNowLiveCard(); renderHomeTodayList(); renderHomeworkCard(); }
       if (tab === 'timetable') renderTimetableViews();
       if (tab === 'comcigan') renderComciganView();
       if (tab === 'todos') renderTodoView();
@@ -2981,21 +3083,22 @@
     }
 
     function updateDDayHeader() {
-      const d = diffDays(EXAM_START_DATE);
+      const d = diffDays(PLAN_GOAL_DATE);
       const badge = document.getElementById('headerDDayBadge');
       if (badge) {
         badge.textContent = d > 0 ? `D-${d}` : (d === 0 ? 'D-DAY' : `D+${Math.abs(d)}`);
+        badge.title = '1월 말 목표까지';
       }
       const sub = document.getElementById('homeDateSub');
       if (sub) {
         const now = getNowTimeObj();
-        sub.textContent = `${now.dateStr} · 기말고사 ${d > 0 ? `D-${d}` : '진행 중'}`;
+        sub.textContent = `${now.dateStr} · 1월 말 목표 ${d > 0 ? `D-${d}` : (d === 0 ? 'D-DAY' : `D+${Math.abs(d)}`)}`;
       }
     }
 
     function calcStatsSummary() {
       const todayIdx = getTodayIdx();
-      const todayEvs = events.filter(e => e.day === todayIdx);
+      const todayEvs = events.filter(e => e.day === todayIdx && e.cat !== 'rest');
       const evDone = todayEvs.filter(e => isDone(e.id)).length;
       const evPct = todayEvs.length ? Math.round((evDone / todayEvs.length) * 100) : 0;
 
@@ -3026,7 +3129,7 @@
       const isMono = currentTheme === 'mono';
       const isDark = currentTheme === 'dark';
       const rings = [
-        { label: '오늘 일정', pct: st.evPct, sub: `${st.evDone}/${st.evTotal} 완료`, color: isMono ? '#09090b' : '#f43f5e', track: isMono ? '#e4e4e7' : (isDark ? 'rgba(244,63,94,0.22)' : '#ffe4e6') },
+        { label: '오늘 학습', pct: st.evPct, sub: `${st.evDone}/${st.evTotal} 완료`, color: isMono ? '#09090b' : '#f43f5e', track: isMono ? '#e4e4e7' : (isDark ? 'rgba(244,63,94,0.22)' : '#ffe4e6') },
         { label: '교재 진도', pct: st.bookPct, sub: `${books.length}권 평균`, color: isMono ? '#3f3f46' : '#22c55e', track: isMono ? '#e4e4e7' : (isDark ? 'rgba(34,197,94,0.22)' : '#dcfce7') },
         { label: '투두 완료', pct: st.tdPct, sub: `${st.tdDone}/${st.tdTotal} 완료`, color: isMono ? '#71717a' : '#3b82f6', track: isMono ? '#e4e4e7' : (isDark ? 'rgba(59,130,246,0.22)' : '#dbeafe') }
       ];
@@ -3069,7 +3172,7 @@
         .sort((a, b) => toMin(a.start) - toMin(b.start));
 
       const active = todayEvs.find(e => now.totalSec >= toMin(e.start) * 60 && now.totalSec < toMin(e.end) * 60) || null;
-      const next = todayEvs.find(e => toMin(e.start) * 60 > now.totalSec) || null;
+      const next = todayEvs.find(e => e.cat !== 'rest' && toMin(e.start) * 60 > now.totalSec) || null;
       return { now, todayEvs, active, next };
     }
 
@@ -3096,7 +3199,7 @@
       if (!clockEl) return;
       clockEl.textContent = `${now.dateStr} · ${now.hhmmss}`;
 
-      if (active) {
+      if (active && active.cat !== 'rest') {
         activeNowEventId = active.id;
         const startSec = toMin(active.start) * 60;
         const endSec = toMin(active.end) * 60;
@@ -3118,6 +3221,25 @@
         btnEl.className = done
           ? 'tap-btn py-3 px-3 rounded-2xl bg-emerald-500 text-white font-extrabold text-xs sm:text-sm text-center'
           : 'tap-btn py-3 px-3 rounded-2xl bg-white text-slate-950 font-extrabold text-xs sm:text-sm text-center';
+      } else if (active && active.cat === 'rest') {
+        activeNowEventId = next ? next.id : null;
+        const startSec = toMin(active.start) * 60;
+        const endSec = toMin(active.end) * 60;
+        const total = Math.max(60, endSec - startSec);
+        const elapsed = Math.max(0, now.totalSec - startSec);
+        const remain = Math.max(0, endSec - now.totalSec);
+        const pct = Math.min(100, Math.round((elapsed / total) * 100));
+
+        pillEl.textContent = '☕ 휴식 시간';
+        pillEl.className = 'px-2.5 py-0.5 rounded-full bg-emerald-500 text-white text-[11px] font-extrabold';
+        titleEl.textContent = `${active.title} (${active.start}~${active.end})`;
+        metaEl.textContent = `${active.desc || '아무것도 안 해도 되는 쉬는 시간이에요!'}${next ? ` · 다음: ${next.title} (${next.start})` : ''}`;
+        cdEl.textContent = `${formatRemainSec(remain)} 남음`;
+        pctEl.textContent = `${pct}%`;
+        barEl.style.width = `${pct}%`;
+
+        btnEl.textContent = next ? '👀 다음 일정 보기' : '✅ 투두 확인';
+        btnEl.className = 'tap-btn py-3 px-3 rounded-2xl bg-white text-slate-950 font-extrabold text-xs sm:text-sm text-center';
       } else if (next) {
         activeNowEventId = next.id;
         const waitSec = Math.max(0, toMin(next.start) * 60 - now.totalSec);
@@ -3149,15 +3271,16 @@
       const diLbl = document.getElementById('diCalcLabel');
       if (diLbl) {
         const mins = getRecommendedTimerMinutes();
-        diLbl.textContent = active
-          ? `[${active.title}] 남은 시간 ${mins}분`
+        const activeStudy = active && active.cat !== 'rest' ? active : null;
+        diLbl.textContent = activeStudy
+          ? `[${activeStudy.title}] 남은 시간 ${mins}분`
           : `기본 집중 타이머 ${mins}분`;
       }
     }
 
     function handleNowPrimaryBtn() {
       const { active } = getCurrentAndNextEvent();
-      if (active) {
+      if (active && active.cat !== 'rest') {
         toggleEventCheck(active.id);
       } else if (activeNowEventId) {
         openDetailModal(activeNowEventId);
@@ -3170,12 +3293,13 @@
       const list = document.getElementById('homeTodayList');
       const sum = document.getElementById('todayCheckSummary');
       if (!list) return;
-      const { todayEvs, active } = getCurrentAndNextEvent();
+      const { todayEvs: allTodayEvs, active } = getCurrentAndNextEvent();
+      const todayEvs = allTodayEvs.filter(e => e.cat !== 'rest');
       const doneCnt = todayEvs.filter(e => isDone(e.id)).length;
       if (sum) sum.textContent = `${doneCnt} / ${todayEvs.length} 완료`;
 
       if (!todayEvs.length) {
-        list.innerHTML = `<div class="text-xs ap-muted py-4 text-center">오늘 등록된 일정이 없습니다.</div>`;
+        list.innerHTML = `<div class="text-xs ap-muted py-4 text-center">오늘 등록된 학습 일정이 없습니다.</div>`;
         return;
       }
 
@@ -3205,11 +3329,120 @@
     }
 
     /* -------------------------------------------------------------------
+       7-2. 📝 오늘의 학원 숙제 (수학·영어·국어, 날짜별 기록 · planner_kv 동기화)
+    ------------------------------------------------------------------- */
+    function getTodayHomework() {
+      const iso = getTodayIso();
+      if (!homework || typeof homework !== 'object' || Array.isArray(homework)) return [];
+      const arr = homework[iso];
+      return Array.isArray(arr) ? arr : [];
+    }
+
+    function setHwSubject(sub) {
+      hwDraftSubject = (sub === '영어' || sub === '국어') ? sub : '수학';
+      ['수학', '영어', '국어'].forEach(s => {
+        const b = document.getElementById('hwSubjBtn-' + s);
+        if (b) b.classList.toggle('on', s === hwDraftSubject);
+      });
+      const inp = document.getElementById('hwInput');
+      if (inp) {
+        inp.placeholder = hwDraftSubject === '수학' ? '예: 수학 워크북 p.24~28'
+          : (hwDraftSubject === '영어' ? '예: 영어 단어 50개 암기' : '예: 국어 문학 작품 정리');
+      }
+    }
+
+    function addHomework() {
+      const inp = document.getElementById('hwInput');
+      if (!inp) return;
+      const text = (inp.value || '').trim();
+      if (!text) { showToast('📝 숙제 내용을 입력해 주세요'); inp.focus(); return; }
+      if (!homework || typeof homework !== 'object' || Array.isArray(homework)) homework = {};
+      const iso = getTodayIso();
+      if (!Array.isArray(homework[iso])) homework[iso] = [];
+      homework[iso].push({
+        id: 'hw_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+        subject: hwDraftSubject,
+        text,
+        done: false
+      });
+      writeStore(KEYS.HOMEWORK, homework);
+      inp.value = '';
+      renderHomeworkCard();
+      showToast(`📝 ${hwDraftSubject} 숙제를 추가했습니다`);
+    }
+
+    function toggleHomeworkDone(id) {
+      const iso = getTodayIso();
+      if (!homework || !Array.isArray(homework[iso])) return;
+      let becameDone = false;
+      homework[iso] = homework[iso].map(h => {
+        if (h.id !== id) return h;
+        becameDone = !h.done;
+        return { ...h, done: becameDone };
+      });
+      writeStore(KEYS.HOMEWORK, homework);
+      if (becameDone) fireConfetti();
+      renderHomeworkCard();
+    }
+
+    function deleteHomework(id) {
+      const iso = getTodayIso();
+      if (!homework || !Array.isArray(homework[iso])) return;
+      homework[iso] = homework[iso].filter(h => h.id !== id);
+      if (!homework[iso].length) delete homework[iso];
+      writeStore(KEYS.HOMEWORK, homework);
+      renderHomeworkCard();
+      showToast('🗑️ 숙제를 삭제했습니다');
+    }
+
+    function renderHomeworkCard() {
+      const listEl = document.getElementById('homeworkList');
+      const sumEl = document.getElementById('homeworkSummary');
+      const dateEl = document.getElementById('homeworkDateSub');
+      if (!listEl) return;
+
+      ['수학', '영어', '국어'].forEach(s => {
+        const b = document.getElementById('hwSubjBtn-' + s);
+        if (b) b.classList.toggle('on', s === hwDraftSubject);
+      });
+
+      const now = getNowTimeObj();
+      if (dateEl) dateEl.textContent = `${now.dateStr} · 오늘 숙제를 적어 두고 바로 체크해요`;
+
+      const list = getTodayHomework();
+      const doneCnt = list.filter(h => h.done).length;
+      if (sumEl) sumEl.textContent = `${doneCnt} / ${list.length} 완료`;
+
+      if (!list.length) {
+        listEl.innerHTML = `<div class="text-[11px] font-bold ap-muted py-3 text-center rounded-xl" style="background-color: var(--tile);">오늘 학원 숙제가 아직 없어요. 위에서 과목을 고르고 적어 보세요!</div>`;
+        return;
+      }
+
+      const badgeCls = {
+        '수학': 'bg-indigo-500/15 text-indigo-400',
+        '영어': 'bg-rose-500/15 text-rose-500',
+        '국어': 'bg-amber-500/15 text-amber-500'
+      };
+      listEl.innerHTML = list.map(h => {
+        const cls = badgeCls[h.subject] || 'ap-tile ap-sub';
+        return `
+          <div class="ap-tile p-2.5 flex items-center gap-2 ${h.done ? 'opacity-55' : ''}">
+            <button type="button" onclick="toggleHomeworkDone('${h.id}')"
+              class="w-6 h-6 rounded-lg border-2 ${h.done ? 'bg-emerald-500 border-emerald-500 text-white mono-invert' : 'ap-border text-transparent'} flex items-center justify-center text-xs font-black shrink-0"
+              aria-label="숙제 완료 체크">✓</button>
+            <span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold shrink-0 ${cls}">${esc(h.subject)}</span>
+            <span class="text-xs sm:text-sm font-bold ap-text flex-1 min-w-0 break-words ${h.done ? 'line-through ap-muted' : ''}">${esc(h.text)}</span>
+            <button type="button" onclick="deleteHomework('${h.id}')" class="text-xs font-bold ap-muted px-1.5 py-1 shrink-0" aria-label="숙제 삭제">✕</button>
+          </div>`;
+      }).join('');
+    }
+
+    /* -------------------------------------------------------------------
        8. 집중 타이머 (Web Audio API 알림음 + 브라우저 알림)
     ------------------------------------------------------------------- */
     function getRecommendedTimerMinutes() {
       const { now, active } = getCurrentAndNextEvent();
-      if (active) {
+      if (active && active.cat !== 'rest') {
         const remMin = Math.ceil((toMin(active.end) * 60 - now.totalSec) / 60);
         if (remMin >= 1 && remMin <= 240) return remMin;
       }
@@ -3244,7 +3477,7 @@
         timerPhase = 'focus';
         timerTotalSec = mins * 60;
         timerRemainSec = timerTotalSec;
-        timerLabel = active ? `[${active.title}] 남은 ${mins}분` : '25분 집중 타이머';
+        timerLabel = (active && active.cat !== 'rest') ? `[${active.title}] 남은 ${mins}분` : '25분 집중 타이머';
       } else {
         const mins = Number(preset);
         timerPhase = preset === 10 ? 'short' : 'focus';
@@ -3326,7 +3559,7 @@
           : `✅ 휴식 끝! 다시 집중해 볼까요?`);
         if ('Notification' in window && Notification.permission === 'granted') {
           try {
-            new Notification('기말 학습 플래너', { body: `${timerLabel}가 끝났습니다! 수고했어요 🎉` });
+            new Notification('학습 플래너', { body: `${timerLabel}가 끝났습니다! 수고했어요 🎉` });
           } catch (e) {}
         }
         updateTimerUI();
@@ -3406,9 +3639,14 @@
       const metaEl = document.getElementById('fsBlockMeta');
       if (!titleEl) return;
       const { active, next } = getCurrentAndNextEvent();
-      if (active) {
+      if (active && active.cat !== 'rest') {
         titleEl.textContent = `📚 ${active.title} (${active.start}~${active.end})`;
         metaEl.textContent = active.book ? `📖 ${active.book}` : (active.desc || '지금 이 블록에 집중해 보세요!');
+      } else if (active && active.cat === 'rest') {
+        titleEl.textContent = `☕ ${active.title} (${active.start}~${active.end})`;
+        metaEl.textContent = next
+          ? `다음 일정: ${next.title} (${next.start})${next.book ? ' · 📖 ' + next.book : ''}`
+          : (active.desc || '푹 쉬세요!');
       } else if (next) {
         titleEl.textContent = `다음 일정 대기 · ${next.title} (${next.start})`;
         metaEl.textContent = next.book ? `📖 미리 챙길 교재: ${next.book}` : '잠깐 쉬면서 다음 블록을 준비해요';
@@ -3542,10 +3780,11 @@
       const chips = [
         { k: 'all', l: '전체' },
         { k: 'academy', l: '학원' },
-        { k: 'society', l: '통합사회2' },
-        { k: 'science', l: '통합과학2' },
-        { k: 'history', l: '한국사2' },
-        { k: 'homework', l: '숙제·복습' }
+        { k: 'earth', l: '지구과학' },
+        { k: 'physics', l: '물리학' },
+        { k: 'english', l: '영어' },
+        { k: 'homework', l: '숙제·복습' },
+        { k: 'rest', l: '휴식' }
       ];
       bar.innerHTML = chips.map(c => {
         const on = subjectFilter === c.k;
@@ -3883,7 +4122,7 @@
         document.getElementById('evModalHeading').textContent = '＋ 새 일정 추가';
         document.getElementById('evEditId').value = '';
         document.getElementById('evEditDay').value = String(selectedDayIdx);
-        document.getElementById('evEditCat').value = 'society';
+        document.getElementById('evEditCat').value = 'earth';
         document.getElementById('evEditStart').value = '20:30';
         document.getElementById('evEditEnd').value = '22:00';
         document.getElementById('evEditTitle').value = '';
@@ -4204,7 +4443,7 @@
       } else {
         document.getElementById('tdModalHeading').textContent = '＋ 새 투두 · 수행평가';
         document.getElementById('tdEditId').value = '';
-        document.getElementById('tdEditSubject').value = '통합사회2';
+        document.getElementById('tdEditSubject').value = '지구과학';
         document.getElementById('tdEditTitle').value = '';
         document.getElementById('tdEditStart').value = today;
         document.getElementById('tdEditDue').value = today;
@@ -4265,7 +4504,7 @@
     }
 
     /* -------------------------------------------------------------------
-       12. TAB 4: 교재 6권 진도 & 시험 기간 오후 전략
+       12. TAB 4: 교재별 진도 & 1월 말 목표 로드맵
     ------------------------------------------------------------------- */
     function setBooksSubTab(sub) {
       booksSubTab = sub;
@@ -4276,7 +4515,7 @@
     }
 
     function renderBooksAndExam() {
-      // 1) 교재 6권
+      // 1) 교재별 진도
       const grid = document.getElementById('booksCardsGrid');
       const avgTxt = document.getElementById('booksAvgPctText');
       const avgBar = document.getElementById('booksAvgBar');
@@ -4294,12 +4533,13 @@
           const totalP = hasPage ? cs.total : Math.max(1, Number(b.totalPage) || (hasRanges ? cs.total : 1));
           const pct = Math.min(100, hasPage ? cs.pct : Math.round((doneP / totalP) * 100));
           const rem = Math.max(0, totalP - doneP);
+          const u = bookUnit(b);
+          const isRound = u === '회';
           const pageHint = !hasPage
-            ? '책 페이지를 넣으면 시험범위만 골라 자동 계산'
-            : (cs.complete ? '🎉 시험범위 완북!'
-              : cs.beforeStart ? `아직 범위 시작 전 · p.${cs.firstStart}부터`
-              : cs.inGap ? `p.${cs.completedTo}까지 완료 · 다음 범위 p.${cs.nextStart}~`
-              : `이 범위 p.${cs.currentRangeEnd}까지`);
+            ? (isRound ? '회차를 넣으면 1~12회 진행률이 자동으로 계산돼요' : '책 페이지를 넣으면 목표 범위만 골라 자동 계산')
+            : bookProgressHint(cs, u);
+          const bump1 = isRound ? 1 : 5;
+          const bump2 = isRound ? 2 : 10;
           return `
             <div class="ap-card p-4 space-y-3">
               <div class="flex items-start justify-between gap-2">
@@ -4311,63 +4551,97 @@
               </div>
 
               <div onclick="openBookModal('${b.id}')" class="ap-tile p-3 cursor-pointer">
-                <div class="text-[10px] font-bold ap-muted">📍 마지막 푼 위치</div>
+                <div class="text-[10px] font-bold ap-muted">📍 교재 정보 · 마지막 위치</div>
                 <div class="text-xs font-extrabold ap-text mt-0.5">${esc(b.location || '눌러서 단원·쪽수 메모하기')}</div>
               </div>
 
               <div class="space-y-1.5">
                 <div class="flex items-center justify-between gap-2 text-xs font-extrabold tabular-nums">
-                  <span style="color: var(--accent-text);">${doneP} / ${totalP}쪽 (${pct}%)</span>
-                  <span class="text-[11px] ap-muted shrink-0">${rem === 0 ? '🎉 완북!' : `${rem}쪽 남음`}</span>
+                  <span style="color: var(--accent-text);">${doneP} / ${totalP}${u} (${pct}%)</span>
+                  <span class="text-[11px] ap-muted shrink-0">${rem === 0 ? '🎉 완북!' : `${rem}${u} 남음`}</span>
                 </div>
                 <div class="w-full h-2.5 rounded-full overflow-hidden" style="background-color: var(--seg-bg);">
                   <div class="h-full ${pct >= 100 ? 'bg-emerald-500' : 'bg-blue-600'} mono-invert rounded-full transition-all duration-300" style="width:${pct}%;"></div>
                 </div>
                 ${hasRanges ? `
                 <div class="space-y-0.5 pt-0.5">
-                  <div class="text-[10px] font-bold ap-sub tabular-nums leading-snug">${hasPage ? `📖 책 p.${b.lastBookPage}까지 · ` : '📖 '}${esc(pageHint)}</div>
-                  <div class="text-[10px] ap-muted tabular-nums leading-snug">시험범위 ${rangesLabel(ranges)}</div>
+                  <div class="text-[10px] font-bold ap-sub tabular-nums leading-snug">${hasPage ? (isRound ? `📖 ${b.lastBookPage}회차 · ` : `📖 책 p.${b.lastBookPage}까지 · `) : '📖 '}${esc(pageHint)}</div>
+                  <div class="text-[10px] ap-muted tabular-nums leading-snug">목표 범위 ${rangesLabel(ranges, u)}</div>
                 </div>` : ''}
               </div>
 
               ${hasRanges ? `
               <form onsubmit="event.preventDefault(); submitCardBookPage('${b.id}')" class="flex items-center gap-1.5">
-                <span class="text-[11px] font-extrabold ap-sub shrink-0">📖 책 p.</span>
-                <input type="number" inputmode="numeric" min="0" id="bkPageInput-${b.id}" value="${hasPage ? b.lastBookPage : ''}" placeholder="120" aria-label="책 몇 페이지까지 풀었는지"
+                <span class="text-[11px] font-extrabold ap-sub shrink-0">${isRound ? '📖 회차' : '📖 책 p.'}</span>
+                <input type="number" inputmode="numeric" min="0" id="bkPageInput-${b.id}" value="${hasPage ? b.lastBookPage : ''}" placeholder="${isRound ? '1' : '120'}" aria-label="${isRound ? '몇 회차까지 풀었는지' : '책 몇 페이지까지 풀었는지'}"
                   class="flex-1 min-w-0 px-2 py-1.5 rounded-lg text-xs font-extrabold tabular-nums text-center">
                 <span class="text-[11px] font-bold ap-muted shrink-0">까지</span>
                 <button type="submit" class="tap-btn px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold shrink-0" style="background-color: var(--accent-soft); color: var(--accent-text);">기록</button>
               </form>` : ''}
 
-              <div class="flex items-center justify-between gap-2 pt-0.5">
-                <span class="text-[11px] ap-muted truncate flex-1">${esc(b.note || '')}</span>
-                <div class="flex items-center gap-1 shrink-0">
-                  <button type="button" onclick="quickBumpBook('${b.id}', 5)" class="tap-btn px-2.5 py-1 rounded-lg text-[11px] font-extrabold" style="background-color: var(--accent-soft); color: var(--accent-text);">+5p</button>
-                  <button type="button" onclick="quickBumpBook('${b.id}', 10)" class="tap-btn px-2.5 py-1 rounded-lg text-[11px] font-extrabold" style="background-color: var(--accent-soft); color: var(--accent-text);">+10p</button>
-                </div>
+              ${b.note ? `<p class="text-[11px] font-bold ap-sub leading-relaxed">${esc(b.note)}</p>` : ''}
+
+              <div class="flex items-center justify-end gap-1 pt-0.5">
+                <button type="button" onclick="quickBumpBook('${b.id}', ${bump1})" class="tap-btn px-2.5 py-1 rounded-lg text-[11px] font-extrabold" style="background-color: var(--accent-soft); color: var(--accent-text);">+${bump1}${u}</button>
+                <button type="button" onclick="quickBumpBook('${b.id}', ${bump2})" class="tap-btn px-2.5 py-1 rounded-lg text-[11px] font-extrabold" style="background-color: var(--accent-soft); color: var(--accent-text);">+${bump2}${u}</button>
               </div>
             </div>
           `;
         }).join('');
       }
 
-      // 2) 시험 전략 리스트
-      const exList = document.getElementById('examStrategyList');
-      if (exList) {
-        exList.innerHTML = EXAM_SCHEDULE.map(item => `
-          <div class="ap-card p-4 space-y-1.5">
-            <div class="flex items-center justify-between gap-2 flex-wrap">
-              <span class="text-sm font-extrabold tabular-nums" style="color: var(--accent-text);">${item.date}</span>
-              <span class="ap-tile px-2.5 py-0.5 rounded-lg text-xs font-extrabold ap-text">${item.subj}</span>
-            </div>
-            <div class="text-[11px] font-bold ap-muted tabular-nums">시험 시간: ${item.time}</div>
-            <p class="text-xs sm:text-sm ap-sub leading-relaxed pt-0.5">💡 ${item.tip}</p>
+      // 2) 🎯 1월 말 목표 로드맵
+      const goalBadge = document.getElementById('goalDdayBadge');
+      const goalSummary = document.getElementById('goalRoadmapSummary');
+      const goalList = document.getElementById('goalRoadmapList');
+      const gd = diffDays(PLAN_GOAL_DATE);
+      if (goalBadge) {
+        goalBadge.textContent = `${gd >= 0 ? 'D-' + gd : 'D+' + Math.abs(gd)} · 2027.01.31`;
+      }
+      if (goalSummary) {
+        goalSummary.innerHTML = `
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="text-[11px] font-extrabold ap-text">이번 주 루틴</span>
+            <span class="text-[10px] font-bold ap-muted tabular-nums">${gd > 0 ? `1월 말까지 ${gd}일 남음` : (gd === 0 ? '오늘이 목표일이에요!' : '목표일이 지났어요')}</span>
           </div>
-        `).join('');
+          <p>🌏 지구과학 월·화·수·목·토 하루 1블록 · ⚛️ 물리학 월·수·금 1블록 · 📝 영어 모의고사 토·일 1회씩</p>
+          <p>🛋️ 금요일 20시 이후 · 일요일 16시 이후는 완전 휴식! 학원(수학 화·목·토 / 영어 월·수·금 / 국어 일)과 학교 일정도 그대로 반영돼 있어요.</p>
+        `;
+      }
+      if (goalList) {
+        goalList.innerHTML = GOAL_ROADMAP.map(r => {
+          const b = books.find(x => x.id === r.bookId);
+          const u = b ? bookUnit(b) : (r.bookId === 'b3' ? '회' : '쪽');
+          const done = b ? Math.max(0, Number(b.currentPage) || 0) : 0;
+          const total = b ? Math.max(1, Number(b.totalPage) || 1) : 1;
+          const pct = Math.min(100, Math.round((done / total) * 100));
+          return `
+            <div class="ap-card p-4 space-y-2.5">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold" style="background-color: var(--accent-soft); color: var(--accent-text);">${esc(r.subject)}</span>
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold ${r.badgeCls}">${esc(r.badge)}</span>
+                </div>
+                <span class="text-[11px] font-extrabold tabular-nums" style="color: var(--accent-text);">${done}/${total}${u} · ${pct}%</span>
+              </div>
+              <h3 class="text-sm sm:text-base font-extrabold ap-text">${esc(r.title)}</h3>
+              <div class="w-full h-2 rounded-full overflow-hidden" style="background-color: var(--seg-bg);">
+                <div class="h-full ${pct >= 100 ? 'bg-emerald-500' : 'bg-blue-600'} mono-invert rounded-full transition-all duration-300" style="width:${pct}%;"></div>
+              </div>
+              <div class="grid grid-cols-1 gap-1 text-[11px] leading-relaxed">
+                <div><span class="font-extrabold ap-text">📚 분량</span> <span class="ap-sub">${esc(r.amount)}</span></div>
+                <div><span class="font-extrabold ap-text">📖 하루 페이스</span> <span class="ap-sub">${esc(r.pace)}</span></div>
+                <div><span class="font-extrabold ap-text">🎬 인강</span> <span class="ap-sub">${esc(r.lecture)}</span></div>
+                <div><span class="font-extrabold ap-text">🗓️ 시간표</span> <span class="ap-sub">${esc(r.when)}</span></div>
+              </div>
+              <p class="text-[11px] ap-sub leading-relaxed rounded-xl px-3 py-2" style="background-color: var(--accent-soft);">💡 ${esc(r.tip)}</p>
+            </div>
+          `;
+        }).join('');
       }
     }
 
-    // 교재를 "책 몇 쪽까지 풀었나"로 갱신 (구간이 있으면 시험범위 쪽수·진도율을 다시 계산)
+    // 교재를 "책 몇 쪽까지 풀었나"로 갱신 (구간이 있으면 목표 범위 쪽수·진도율을 다시 계산)
     function applyBookPageValue(book, rawPage) {
       const ranges = resolveBookRanges(book);
       if (!ranges.length) return null;
@@ -4390,9 +4664,11 @@
           const res = applyBookPageValue(b, base + delta);
           if (!res) return b;
           if (Number(b.currentPage) < res.calc.total && res.calc.done >= res.calc.total) hit100 = true;
+          const u = bookUnit(b);
+          const where = u === '회' ? `${res.book.lastBookPage}회차` : `책 p.${res.book.lastBookPage}까지`;
           msg = res.calc.complete
-            ? `🎉 책 p.${res.book.lastBookPage}까지 · 시험범위 ${res.calc.total}쪽 완료!`
-            : `📖 책 p.${res.book.lastBookPage}까지 · ${res.calc.done}/${res.calc.total}쪽 (${res.calc.pct}%)`;
+            ? `🎉 ${where} · 목표 범위 ${res.calc.total}${u} 완료!`
+            : `📖 ${where} · ${res.calc.done}/${res.calc.total}${u} (${res.calc.pct}%)`;
           return res.book;
         }
         const prev = Number(b.currentPage);
@@ -4414,8 +4690,10 @@
       const input = document.getElementById('bkPageInput-' + id);
       if (!input) return;
       const raw = String(input.value).trim();
+      const target = books.find(b => b.id === id);
+      const isRound = !!(target && isRoundBook(target));
       if (raw === '' || !isFinite(Number(raw)) || Number(raw) < 0) {
-        showToast('📖 책 페이지를 숫자로 입력해 주세요');
+        showToast(isRound ? '📖 회차를 숫자로 입력해 주세요' : '📖 책 페이지를 숫자로 입력해 주세요');
         return;
       }
       let hit100 = false, msg = '';
@@ -4424,9 +4702,11 @@
         const res = applyBookPageValue(b, raw);
         if (!res) return b;
         if (Number(b.currentPage) < res.calc.total && res.calc.done >= res.calc.total) hit100 = true;
+        const u = bookUnit(b);
+        const where = u === '회' ? `${res.book.lastBookPage}회차` : `책 p.${res.book.lastBookPage}까지`;
         msg = res.calc.complete
-          ? `🎉 책 p.${res.book.lastBookPage}까지 · 시험범위 ${res.calc.total}쪽 완료!`
-          : `📖 책 p.${res.book.lastBookPage}까지 · ${res.calc.done}/${res.calc.total}쪽 (${res.calc.pct}%)`;
+          ? `🎉 ${where} · 목표 범위 ${res.calc.total}${u} 완료!`
+          : `📖 ${where} · ${res.calc.done}/${res.calc.total}${u} (${res.calc.pct}%)`;
         return res.book;
       });
       writeStore(KEYS.BOOKS, books);
@@ -4460,7 +4740,7 @@
       } else {
         document.getElementById('bkModalHeading').textContent = '＋ 새 교재 추가';
         document.getElementById('bkEditId').value = '';
-        document.getElementById('bkEditSubject').value = '공통수학2';
+        document.getElementById('bkEditSubject').value = '지구과학';
         document.getElementById('bkEditTitle').value = '';
         document.getElementById('bkEditCur').value = 0;
         document.getElementById('bkEditTot').value = 100;
@@ -4476,6 +4756,12 @@
     }
 
     /* ---- 교재 모달: 구간 읽기 · 모드 전환 · 미리보기 ---- */
+    function bkModalUnit() {
+      const idEl = document.getElementById('bkEditId');
+      const b = (idEl && idEl.value) ? books.find(x => x.id === idEl.value) : null;
+      return b ? bookUnit(b) : '쪽';
+    }
+
     function bkModalRanges() {
       const el = document.getElementById('bkEditRanges');
       const parsed = parseRangesText(el ? el.value : '');
@@ -4485,7 +4771,7 @@
     function setBookInputMode(mode) {
       const st = bkModalRanges();
       if (mode === 'page' && !st.ranges.length) {
-        showToast('📏 먼저 시험범위 구간을 넣어 주세요');
+        showToast('📏 먼저 목표 범위 구간을 넣어 주세요');
         return;
       }
       if (mode === 'count' && bkInputMode === 'page' && st.ranges.length) {
@@ -4502,13 +4788,25 @@
       const st = bkModalRanges();
       const canPage = st.ranges.length > 0;
       if (!canPage) bkInputMode = 'count';
+      const mu = bkModalUnit();
+      const isRound = mu === '회';
       const pageBtn = document.getElementById('bkModeBtn-page');
       const countBtn = document.getElementById('bkModeBtn-count');
       if (pageBtn) {
+        pageBtn.textContent = isRound ? '회차' : '책 페이지';
         pageBtn.classList.toggle('on', bkInputMode === 'page');
         pageBtn.classList.toggle('opacity-40', !canPage);
       }
+      if (countBtn) countBtn.textContent = isRound ? '푼 회차' : '푼 쪽수';
       if (countBtn) countBtn.classList.toggle('on', bkInputMode === 'count');
+      const bookPageLbl = document.getElementById('bkBookPageLabel');
+      if (bookPageLbl) bookPageLbl.textContent = isRound ? '회차' : '책 p.';
+      const bookPageInput = document.getElementById('bkEditBookPage');
+      if (bookPageInput) bookPageInput.placeholder = isRound ? '1' : '120';
+      const curLbl = document.getElementById('bkCountLabelCur');
+      if (curLbl) curLbl.textContent = isRound ? '푼 회차' : '푼 쪽수 (p)';
+      const totLbl = document.getElementById('bkCountLabelTot');
+      if (totLbl) totLbl.textContent = isRound ? '전체 회차' : '목표 범위 쪽수 (p)';
       const pageBox = document.getElementById('bkPageModeBox');
       const countBox = document.getElementById('bkCountModeBox');
       if (pageBox) pageBox.classList.toggle('hidden', bkInputMode !== 'page');
@@ -4522,16 +4820,19 @@
       const hint = document.getElementById('bkRangesHint');
       if (!pt || !ps) return;
       const st = bkModalRanges();
+      const mu = bkModalUnit();
+      const isRound = mu === '회';
+      const prefix = isRound ? '회차 ' : '책 p.';
 
       if (hint) {
         if (st.invalid.length) {
           hint.textContent = '⚠️ 못 읽은 구간: ' + st.invalid.join(', ') + ' — "75-98, 114-127" 형식으로 넣어 주세요';
           hint.style.color = '#e11d48';
         } else if (st.ranges.length) {
-          hint.textContent = `시험범위 ${rangesLabel(st.ranges)} = ${st.total}쪽 · 비우면 푼 쪽수를 그대로 씁니다`;
+          hint.textContent = `목표 범위 ${rangesLabel(st.ranges, mu)} = ${st.total}${mu} · 비우면 푼 ${isRound ? '회차' : '쪽수'}를 그대로 씁니다`;
           hint.style.color = '';
         } else {
-          hint.textContent = '구간을 넣으면 책 페이지로 자동 계산해요. 비우면 푼 쪽수를 그대로 씁니다';
+          hint.textContent = `구간을 넣으면 ${isRound ? '회차' : '책 페이지'}로 자동 계산해요. 비우면 푼 ${isRound ? '회차' : '쪽수'}를 그대로 씁니다`;
           hint.style.color = '';
         }
       }
@@ -4539,22 +4840,22 @@
       if (st.ranges.length && bkInputMode === 'page') {
         const raw = String(document.getElementById('bkEditBookPage').value).trim();
         if (raw === '') {
-          pt.textContent = `책 p.? → 0 / ${st.total}쪽 (0%)`;
-          ps.textContent = `시험범위 ${rangesLabel(st.ranges)} · 첫 범위 p.${st.ranges[0][0]}부터`;
+          pt.textContent = `${prefix}? → 0 / ${st.total}${mu} (0%)`;
+          ps.textContent = `목표 범위 ${rangesLabel(st.ranges, mu)} · 첫 범위 ${isRound ? st.ranges[0][0] + '회차' : 'p.' + st.ranges[0][0]}부터`;
           return;
         }
         const cs = calcBookProgress(st.ranges, raw);
-        pt.textContent = `책 p.${cs.page}까지 → ${cs.done} / ${cs.total}쪽 (${cs.pct}%)`;
-        ps.textContent = `${bookProgressHint(cs)} · 시험범위 ${cs.total}쪽 중 ${cs.remaining}쪽 남음`;
+        pt.textContent = `${prefix}${cs.page}까지 → ${cs.done} / ${cs.total}${mu} (${cs.pct}%)`;
+        ps.textContent = `${bookProgressHint(cs, mu)} · 목표 범위 ${cs.total}${mu} 중 ${cs.remaining}${mu} 남음`;
         return;
       }
 
       const t = Math.max(1, Number(document.getElementById('bkEditTot').value) || 1);
       const c = Math.min(t, Math.max(0, Number(document.getElementById('bkEditCur').value) || 0));
-      pt.textContent = `${c} / ${t}쪽 (${Math.round((c / t) * 100)}%)`;
+      pt.textContent = `${c} / ${t}${mu} (${Math.round((c / t) * 100)}%)`;
       ps.textContent = st.ranges.length
-        ? '구간이 있으면 저장 시 시험범위 쪽수로 맞춥니다'
-        : '시험범위 구간이 없어 푼 쪽수로 계산해요';
+        ? `구간이 있으면 저장 시 목표 범위 ${mu}로 맞춥니다`
+        : `목표 범위 구간이 없어 푼 ${isRound ? '회차' : '쪽수'}로 계산해요`;
     }
 
     function bumpBookModalPage(delta) {
@@ -4610,6 +4911,7 @@
         currentPage = Math.min(totalPage, Math.max(0, Number(document.getElementById('bkEditCur').value) || 0));
       }
 
+      const prevBook = books.find(b => b.id === id);
       const item = {
         id: id || ('bk_' + Date.now()),
         subject,
@@ -4621,6 +4923,7 @@
         location: document.getElementById('bkEditLoc').value.trim(),
         note: document.getElementById('bkEditNote').value.trim()
       };
+      if (prevBook && prevBook.unit) item.unit = prevBook.unit;
       if (id) books = books.map(b => b.id === id ? item : b);
       else books.push(item);
 
@@ -4628,11 +4931,14 @@
       closeModal('bookEditModal');
       renderBooksAndExam();
       renderHomeRings();
+      const u = bookUnit(item);
       if (currentPage >= totalPage && totalPage > 0) {
         fireConfetti();
-        showToast(`🎉 시험범위 ${totalPage}쪽 완료!`);
+        showToast(`🎉 목표 범위 ${totalPage}${u} 완료!`);
       } else if (lastBookPage !== null) {
-        showToast(`📚 책 p.${lastBookPage}까지 · ${currentPage}/${totalPage}쪽 저장`);
+        showToast(u === '회'
+          ? `📚 ${lastBookPage}회차까지 · ${currentPage}/${totalPage}회 저장`
+          : `📚 책 p.${lastBookPage}까지 · ${currentPage}/${totalPage}쪽 저장`);
       } else {
         showToast('📚 교재 진도를 저장했습니다');
       }
@@ -4672,8 +4978,9 @@
       const show = new Set(cfg.show || ['now', 'next', 'book', 'todo']);
       const size = cfg.size || 'standard';
 
-      const { now, active, next } = getCurrentAndNextEvent();
-      const dDay = diffDays(EXAM_START_DATE);
+      const { now, active: rawActive, next } = getCurrentAndNextEvent();
+      const active = rawActive && rawActive.cat !== 'rest' ? rawActive : null;
+      const dDay = diffDays(PLAN_GOAL_DATE);
       const st = calcStatsSummary();
 
       const lowBook = [...books].sort((a, b) => (a.currentPage / Math.max(1, a.totalPage)) - (b.currentPage / Math.max(1, b.totalPage)))[0];
@@ -4707,7 +5014,7 @@
           <div class="w-full max-w-md rounded-2xl border p-3.5 space-y-2 ${bgCls}">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-1.5">
-                <span class="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-black tabular-nums">기말 D-${Math.max(0, dDay)}</span>
+                <span class="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-black tabular-nums">목표 D-${Math.max(0, dDay)}</span>
                 <span class="text-[11px] font-bold tabular-nums ${subCls}">${now.hhmmss}</span>
               </div>
               ${topControls}
@@ -4724,7 +5031,7 @@
         <div class="w-full max-w-md rounded-2xl border p-4 space-y-3 ${bgCls}">
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 min-w-0">
-              <span class="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-black tabular-nums shrink-0">기말 D-${Math.max(0, dDay)}</span>
+              <span class="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-black tabular-nums shrink-0">목표 D-${Math.max(0, dDay)}</span>
               <span class="text-[11px] font-bold tabular-nums truncate ${subCls}">${now.dateStr} ${now.hhmmss}</span>
             </div>
             ${topControls}
@@ -4851,14 +5158,14 @@
       const lines = [
         'BEGIN:VCALENDAR',
         'VERSION:2.0',
-        'PRODID:-//FinalPlanner2026//KO',
+        'PRODID:-//StudyPlanner//KO',
         'CALSCALE:GREGORIAN',
-        'X-WR-CALNAME:기말 학습 플래너',
+        'X-WR-CALNAME:학습 플래너',
         'X-WR-TIMEZONE:Asia/Seoul'
       ];
 
-      // 1) 주간 시간표 (매주 반복, 시험 전날까지 + 10분 전 알림)
-      events.forEach(ev => {
+      // 1) 주간 시간표 (휴식 블록 제외 · 매주 반복 · 1월 말 목표일까지 + 10분 전 알림)
+      events.filter(ev => ev.cat !== 'rest').forEach(ev => {
         const ymd = nextDateForDayIdx(ev.day);
         const st = ev.start.replace(':', '') + '00';
         const en = ev.end.replace(':', '') + '00';
@@ -4868,7 +5175,7 @@
           `DTSTAMP:${dtStamp}`,
           `DTSTART;TZID=Asia/Seoul:${ymd}T${st}`,
           `DTEND;TZID=Asia/Seoul:${ymd}T${en}`,
-          'RRULE:FREQ=WEEKLY;UNTIL=20261208T235959Z',
+          'RRULE:FREQ=WEEKLY;UNTIL=20270131T235959Z',
           `SUMMARY:${escapeIcsText(ev.title)}`,
           `DESCRIPTION:${escapeIcsText((ev.book ? '교재: ' + ev.book + '\n' : '') + (ev.desc || ''))}`,
           'BEGIN:VALARM',
@@ -4880,25 +5187,25 @@
         );
       });
 
-      // 2) 12월 정기시험 일정 (아침 8:30 알림)
-      EXAM_SCHEDULE.filter(x => x.dateIso !== '2026-12-12').forEach((ex, i) => {
-        const ymd = ex.dateIso.replace(/-/g, '');
+      // 2) 1월 말 목표 마감일 (아침 9시 알림)
+      {
+        const ymd = PLAN_GOAL_DATE.replace(/-/g, '');
         lines.push(
           'BEGIN:VEVENT',
-          `UID:unyango-exam-${i}@planner`,
+          'UID:unyango-goal-1@planner',
           `DTSTAMP:${dtStamp}`,
           `DTSTART;TZID=Asia/Seoul:${ymd}T090000`,
-          `DTEND;TZID=Asia/Seoul:${ymd}T123000`,
-          `SUMMARY:${escapeIcsText('[기말시험] ' + ex.subj)}`,
-          `DESCRIPTION:${escapeIcsText(ex.tip)}`,
+          `DTEND;TZID=Asia/Seoul:${ymd}T093000`,
+          `SUMMARY:${escapeIcsText('[목표 마감] 완자 지구과학 완북 · 물리학 1단원 · 영어 모의고사 12회')}`,
+          `DESCRIPTION:${escapeIcsText('1월 말 목표일입니다. 교재 탭에서 진도를 확인해 보세요!')}`,
           'BEGIN:VALARM',
           'TRIGGER:-PT30M',
           'ACTION:DISPLAY',
-          `DESCRIPTION:${escapeIcsText(ex.subj + ' 시험 준비하세요!')}`,
+          `DESCRIPTION:${escapeIcsText('1월 말 목표 마감 30분 전입니다!')}`,
           'END:VALARM',
           'END:VEVENT'
         );
-      });
+      }
 
       // 3) 미완료 수행평가·투두 마감일 (당일 오전 8시 알림)
       todos.filter(t => !t.done && t.dueDate).forEach(t => {
@@ -4925,7 +5232,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'final_schedule.ics';
+      a.download = 'study_planner.ics';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -4948,7 +5255,7 @@
       playChimeSound();
       if ('Notification' in window && Notification.permission === 'granted') {
         try {
-          new Notification('기말 학습 플래너 🔔', { body: '알림이 정상 작동합니다! 오늘 공부도 파이팅!' });
+          new Notification('학습 플래너 🔔', { body: '알림이 정상 작동합니다! 오늘 공부도 파이팅!' });
           showToast('🔔 테스트 알림을 보냈습니다');
           return;
         } catch (e) {}
@@ -4960,9 +5267,9 @@
     function refreshScriptableCode() {
       const box = document.getElementById('scriptableCodeBox');
       if (!box) return;
-      const compactEvents = events.map(e => ({ d: e.day, s: e.start, e: e.end, t: e.title, b: e.book || '' }));
-      const code = `// 기말 학습 플래너 · iOS 잠금화면 & 홈화면 라이브 위젯 (Scriptable)
-const EXAM_DATE = "${EXAM_START_DATE}";
+      const compactEvents = events.filter(e => e.cat !== 'rest').map(e => ({ d: e.day, s: e.start, e: e.end, t: e.title, b: e.book || '' }));
+      const code = `// 학습 플래너 · iOS 잠금화면 & 홈화면 라이브 위젯 (Scriptable)
+const GOAL_DATE = "${PLAN_GOAL_DATE}";
 const EVENTS = ${JSON.stringify(compactEvents)};
 
 function toMin(hhmm){ const [h,m] = hhmm.split(":").map(Number); return h*60+m; }
@@ -4974,17 +5281,17 @@ const active = todayEvs.find(x => nowMin >= toMin(x.s) && nowMin < toMin(x.e));
 const next = todayEvs.find(x => toMin(x.s) > nowMin);
 
 const d0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-const d1 = new Date(EXAM_DATE + "T00:00:00");
+const d1 = new Date(GOAL_DATE + "T00:00:00");
 const dDay = Math.max(0, Math.round((d1 - d0) / 86400000));
 
 const w = new ListWidget();
 w.refreshAfterDate = new Date(Date.now() + 5 * 60 * 1000); // 5분마다 자동 갱신
 
 if (config.widgetFamily === "accessoryInline") {
-  const txt = active ? \`D-\${dDay} · \${active.t} (\${toMin(active.e)-nowMin}m)\` : (next ? \`D-\${dDay} · 다음 \${next.t} \${next.s}\` : \`기말 D-\${dDay} 완료!\`);
+  const txt = active ? \`D-\${dDay} · \${active.t} (\${toMin(active.e)-nowMin}m)\` : (next ? \`D-\${dDay} · 다음 \${next.t} \${next.s}\` : \`목표 D-\${dDay} 완료!\`);
   w.addText(txt);
 } else if (config.widgetFamily === "accessoryRectangular") {
-  const h = w.addText(\`기말 D-\${dDay} · \${active ? "진행중" : "대기중"}\`);
+  const h = w.addText(\`목표 D-\${dDay} · \${active ? "진행중" : "대기중"}\`);
   h.font = Font.boldSystemFont(11);
   const t = w.addText(active ? active.t : (next ? "다음: " + next.t : "오늘 일정 완료"));
   t.font = Font.heavySystemFont(14);
@@ -4997,7 +5304,7 @@ if (config.widgetFamily === "accessoryInline") {
   w.backgroundGradient = grad;
   w.setPadding(14, 16, 14, 16);
 
-  const top = w.addText(\`기말 D-\${dDay}\`);
+  const top = w.addText(\`목표 D-\${dDay}\`);
   top.font = Font.boldSystemFont(12);
   top.textColor = new Color("#fda4af");
   w.addSpacer(4);
@@ -5139,6 +5446,7 @@ Script.complete();`;
         checkMap,
         todos,
         books,
+        homework,
         theme: currentTheme
       };
       const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json;charset=utf-8' });
@@ -5164,10 +5472,12 @@ Script.complete();`;
           if (parsed.checkMap && typeof parsed.checkMap === 'object') checkMap = parsed.checkMap;
           if (Array.isArray(parsed.todos)) todos = parsed.todos;
           if (Array.isArray(parsed.books)) books = parsed.books;
+          if (parsed.homework && typeof parsed.homework === 'object' && !Array.isArray(parsed.homework)) homework = parsed.homework;
           writeStore(KEYS.EVENTS, events);
           writeStore(KEYS.CHECKS, checkMap);
           writeStore(KEYS.TODOS, todos);
           writeStore(KEYS.BOOKS, books);
+          writeStore(KEYS.HOMEWORK, homework);
           if (parsed.theme) applyTheme(parsed.theme);
           closeModal('settingsModal');
           renderAllViews();
@@ -5454,6 +5764,7 @@ Script.complete();`;
       renderHomeRings();
       renderNowLiveCard();
       renderHomeTodayList();
+      renderHomeworkCard();
       updateTimerUI();
       renderTimetableViews();
       renderComciganView();
